@@ -53,7 +53,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 8px 32px rgba(79, 70, 229, 0.08), 0 4px 16px rgba(156, 102, 68, 0.06);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.08), 0 4px 16px rgba(180, 83, 9, 0.06);
     }
     .glass-btn {
       background: rgba(255, 255, 255, 0.76);
@@ -79,8 +79,8 @@
       width: 18px;
       height: 18px;
       background: rgba(255, 255, 255, 0.96);
-      border-top: 2px solid rgba(129, 140, 248, 0.78);
-      border-left: 2px solid rgba(129, 140, 248, 0.78);
+      border-top: 2px solid rgba(124, 58, 237, 0.65);
+      border-left: 2px solid rgba(124, 58, 237, 0.65);
       transform: rotate(45deg);
       border-top-left-radius: 4px;
     }
@@ -92,8 +92,8 @@
       width: 18px;
       height: 18px;
       background: rgba(255, 255, 255, 0.96);
-      border-top: 2px solid rgba(212, 163, 115, 0.88);
-      border-right: 2px solid rgba(212, 163, 115, 0.88);
+      border-top: 2px solid rgba(217, 119, 6, 0.75);
+      border-right: 2px solid rgba(217, 119, 6, 0.75);
       transform: rotate(-45deg);
       border-top-right-radius: 4px;
     }
@@ -101,11 +101,11 @@
 </head>
 <body class="min-h-screen relative overflow-x-hidden text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
 
-  <!-- 柔和紫藍 × 奶茶色雙色光暈背景 -->
-  <div class="fixed inset-0 -z-10 bg-gradient-to-br from-[#eef2ff] via-[#f8f5f2] to-[#faedcd]">
-    <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-indigo-400/30 blur-3xl animate-blob"></div>
-    <div class="absolute top-1/3 -right-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-amber-400/25 blur-3xl animate-blob" style="animation-delay: 2s;"></div>
-    <div class="absolute -bottom-28 left-1/4 w-96 h-96 rounded-full bg-purple-300/25 blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+  <!-- 柔和紫藍 × 奶茶焦糖雙色光暈背景 -->
+  <div class="fixed inset-0 -z-10 bg-gradient-to-br from-[#eef2ff] via-[#f8f5f2] to-[#fef3c7]">
+    <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#7c3aed]/25 blur-3xl animate-blob"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-[#d97706]/20 blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute -bottom-28 left-1/4 w-96 h-96 rounded-full bg-[#6366f1]/20 blur-3xl animate-blob" style="animation-delay: 4s;"></div>
   </div>
 
   <!-- 主容器：手機優先垂直單欄排版 (最大寬度 480px) -->
@@ -119,10 +119,10 @@
       <div onclick="triggerCharacterInteraction('yuyu')" role="button" tabindex="0"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('yuyu');}"
            class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-indigo-500/15 transition-shadow">
-        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#6366f1] to-[#7c3aed]"></div>
 
-        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover） -->
-        <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-indigo-600 via-purple-500 to-sky-400 shadow-lg shadow-indigo-500/25 group-hover:scale-105 active:scale-95 transition-transform duration-300">
+        <!-- 96px 圓形大頭貼（標準滿版 object-cover 圓形裁切，無右下角徽章） -->
+        <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#6366f1] via-[#7c3aed] to-sky-400 shadow-lg shadow-indigo-500/25 group-hover:scale-105 active:scale-95 transition-transform duration-300">
           <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
             <img id="yuyu-avatar-img" src="./yuyu-avatar.jpg" alt="幽幽大頭貼" class="w-full h-full object-cover object-center" />
           </div>
@@ -130,24 +130,24 @@
 
         <h1 id="yuyu-name" class="text-lg sm:text-xl font-black text-indigo-950 tracking-wide mb-1">幽幽</h1>
         <p id="yuyu-bio" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-          小魚龍幽幽向你報到 !!
+          小魚龍幽幽向你報到!!
         </p>
       </div>
 
-      <!-- 右側：珍奶龍（奶茶色系） -->
+      <!-- 右側：珍奶龍（奶茶焦糖色系） -->
       <div onclick="triggerCharacterInteraction('boba')" role="button" tabindex="0"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('boba');}"
-           class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-amber-800/15 transition-shadow">
-        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d4a373] to-[#b07d4f]"></div>
+           class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-amber-700/15 transition-shadow">
+        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d97706] to-[#b45309]"></div>
 
-        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover） -->
-        <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#9c6644] via-[#d4a373] to-[#f3d5b5] shadow-lg shadow-amber-800/20 group-hover:scale-105 active:scale-95 transition-transform duration-300">
+        <!-- 96px 圓形大頭貼（標準滿版 object-cover 圓形裁切，無右下角徽章） -->
+        <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#b45309] via-[#d97706] to-[#fde68a] shadow-lg shadow-amber-800/20 group-hover:scale-105 active:scale-95 transition-transform duration-300">
           <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
             <img id="boba-avatar-img" src="./boba-avatar.jpg" alt="珍奶龍大頭貼" class="w-full h-full object-cover object-center" />
           </div>
         </div>
 
-        <h2 id="boba-name" class="text-lg sm:text-xl font-black text-[#583101] tracking-wide mb-1">珍奶龍</h2>
+        <h2 id="boba-name" class="text-lg sm:text-xl font-black text-[#78350f] tracking-wide mb-1">珍奶龍</h2>
         <p id="boba-bio" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
           要來一杯珍珠奶茶嗎?
         </p>
@@ -155,12 +155,12 @@
     </section>
 
     <!-- ==========================================
-         2. 互動說話視窗區塊（微玻璃卡片＋圓形 Q 版頭像標籤）
+         2. 互動對話區（無語音、無「點我互動」、無「換一句」）
          ========================================== -->
     <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 relative">
       <!-- 頂部紫藍漸層至奶茶色橫幅按鈕 -->
       <button type="button" onclick="triggerRandomInteraction()"
-              class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-[#c89666] hover:from-indigo-600 hover:to-[#b58354] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+              class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#6366f1] via-[#7c3aed] to-[#d97706] hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
         <span class="text-lg animate-float">💬</span>
         <span>互動對話</span>
       </button>
@@ -184,30 +184,23 @@
           </div>
         </div>
 
-        <!-- 下方 RPG 風格說話視窗 -->
-        <div id="dialogue-box" class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300">
-          <!-- 左上角膠囊標籤（32px 圓形 Q 版頭像 + 角色名稱） -->
-          <div class="mb-2.5">
-            <div id="dialogue-badge" class="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
-              <span id="dialogue-head-wrap" class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
-                <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-contain p-0.5" />
-        <!-- 下方 RPG 風格說話視窗（點擊整塊視窗皆可切換下一句） -->
+        <!-- 下方 RPG 風格說話視窗（點擊整塊視窗即可切換下一句隨機對話） -->
         <div id="dialogue-box" onclick="triggerRandomInteraction()" role="button" tabindex="0"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerRandomInteraction();}"
              class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99]">
-          <!-- 左上角膠囊標籤（32px 圓形 Q 版頭像 + 角色名稱） -->
+          <!-- 左上角說話者標籤（32px 圓形 Q 版頭像 + 粗體角色名稱） -->
           <div class="mb-2.5">
             <div id="dialogue-badge" class="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
-              <span id="dialogue-head-wrap" class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+              <span class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
                 <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-contain p-0.5" />
               </span>
-              <span id="dialogue-speaker-name">幽幽 ＆ 珍奶龍</span>
+              <span id="dialogue-speaker-name">幽幽 &amp; 珍奶龍</span>
             </div>
           </div>
 
-          <!-- 打字機台詞區 -->
+          <!-- 打字機台詞區（頁面載入立即顯示歡迎台詞） -->
           <p id="dialogue-text" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed tracking-wide min-h-[3rem]">
-            點擊上方按鈕或點點我們的大頭貼與立繪，看看我們今天想說什麼吧！
+            點擊上方按鈕、大頭貼、立繪或對話框，看看我們今天想說什麼吧！
           </p>
         </div>
       </div>
@@ -257,28 +250,28 @@
         </a>
       </div>
 
-      <!-- 右欄：珍奶龍的社群（奶茶色調） -->
+      <!-- 右欄：珍奶龍的社群（奶茶焦糖色調） -->
       <div class="space-y-2.5">
         <div class="text-center">
-          <span class="inline-block text-[11px] font-bold text-[#7f4f24] bg-[#faedcd]/95 px-2.5 py-0.5 rounded-full border border-[#d4a373]/60">
+          <span class="inline-block text-[11px] font-bold text-[#92400e] bg-amber-100/95 px-2.5 py-0.5 rounded-full border border-amber-300/70">
             珍奶龍的社群
           </span>
         </div>
 
         <a id="boba-fb" href="https://www.facebook.com/hung.hsueh.lai" target="_blank" rel="noopener noreferrer"
-           class="glass-btn w-full py-3 px-3.5 rounded-2xl flex items-center justify-center gap-2.5 font-bold text-sm text-[#583101] border-[#d4a373]/50 hover:border-[#b07d4f]">
+           class="glass-btn w-full py-3 px-3.5 rounded-2xl flex items-center justify-center gap-2.5 font-bold text-sm text-[#78350f] border-amber-300/60 hover:border-amber-500">
           <svg class="w-4 h-4 text-[#1877F2] fill-current shrink-0" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           <span>個人 FB</span>
         </a>
 
         <a id="boba-ig" href="https://www.instagram.com/fecccc9999/" target="_blank" rel="noopener noreferrer"
-           class="glass-btn w-full py-3 px-3.5 rounded-2xl flex items-center justify-center gap-2.5 font-bold text-sm text-[#583101] border-[#d4a373]/50 hover:border-[#b07d4f]">
+           class="glass-btn w-full py-3 px-3.5 rounded-2xl flex items-center justify-center gap-2.5 font-bold text-sm text-[#78350f] border-amber-300/60 hover:border-amber-500">
           <svg class="w-4 h-4 text-pink-600 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           <span>IG</span>
         </a>
 
         <a id="boba-x" href="https://x.com/dragonbubbletea" target="_blank" rel="noopener noreferrer"
-           class="glass-btn w-full py-3 px-3.5 rounded-2xl flex items-center justify-center gap-2.5 font-bold text-sm text-[#583101] border-[#d4a373]/50 hover:border-[#b07d4f]">
+           class="glass-btn w-full py-3 px-3.5 rounded-2xl flex items-center justify-center gap-2.5 font-bold text-sm text-[#78350f] border-amber-300/60 hover:border-amber-500">
           <svg class="w-4 h-4 text-slate-900 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <span>推特 (X)</span>
         </a>
@@ -320,7 +313,7 @@
     <!-- 頁尾 -->
     <footer class="pt-2 text-center">
       <p class="text-xs font-medium text-slate-500/85">
-        © <span id="footer-year"></span> 幽幽 ＆ 珍奶龍 All Rights Reserved.
+        © 2026 幽幽 &amp; 珍奶龍 All Rights Reserved.
       </p>
     </footer>
 
@@ -334,10 +327,9 @@
        ========================================================================= */
     const SITE_CONFIG = {
       // 1. 幽幽設定（左側角色，紫藍色系）
-      // 三組圖片各自獨立：換大頭貼只要覆蓋 yuyu-avatar.jpg，不會影響對話框與立繪
       yuyu: {
         name: "幽幽",
-        bio: "小魚龍幽幽向你報到 !!",
+        bio: "小魚龍幽幽向你報到!!",
         avatarImg: "./yuyu-avatar.jpg", // 上方圓形大頭貼（滿版裁切 object-cover）
         headImg: "./yuyu-head.png",     // 對話框左上角 Q 版小頭像（自動去白邊置中）
         bodyImg: "./yuyu-body.png",     // 互動區全身立繪（自動去白邊置中）
@@ -346,7 +338,7 @@
         twitter: "https://x.com/yuuuu_furry"
       },
 
-      // 2. 珍奶龍設定（右側角色，奶茶色系）
+      // 2. 珍奶龍設定（右側角色，奶茶焦糖色系）
       boba: {
         name: "珍奶龍",
         bio: "要來一杯珍珠奶茶嗎?",
@@ -365,7 +357,6 @@
       },
 
       // 4. Google 試算表連動設定（「接下來會去哪裡」自動同步）
-      // 已填入發布 CSV 同步網址（程式亦支援自動將 /pubhtml 轉換為 /pub?output=csv）
       googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQkBHMffKXp6PezOWyGUL1o4idZ5h5KEinbqEM14ZwrFfls8Naz-GFFadjMzZEh1cfxaQYX-naX2a-A/pub?output=csv",
 
       // 預設／備援場次（未填入 googleSheetCsvUrl 或網路離線時自動顯示）
@@ -511,6 +502,7 @@
 
     // 載入「上方大頭貼 (avatar)」：標準滿版裁切，不做去白邊，載入失敗則顯示備援向量圖
     function loadAvatarImage(imgEl, src, fallbackSvg) {
+      if (!imgEl) return;
       if (!src) {
         imgEl.src = fallbackSvg;
         return;
@@ -553,6 +545,7 @@
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
       ctx.drawImage(img, 0, 0);
 
       const data = ctx.getImageData(0, 0, w, h).data;
@@ -592,6 +585,7 @@
       out.height = Math.min(boxSize, 480);
       const scale = out.width / boxSize;
       const outCtx = out.getContext('2d');
+      if (!outCtx) return null;
 
       const offsetX = ((boxSize - cropW) / 2) * scale;
       const offsetY = ((boxSize - cropH) / 2) * scale;
@@ -627,6 +621,7 @@
     function renderEventsList(events, isFromGoogleSheet = false) {
       const listEl = document.getElementById('events-list');
       const syncBadge = document.getElementById('events-sync-badge');
+      if (!listEl) return;
 
       if (isFromGoogleSheet && syncBadge) {
         syncBadge.classList.remove('hidden');
@@ -645,7 +640,7 @@
         const isEven = idx % 2 === 0;
         const badgeStyle = isEven
           ? 'bg-indigo-100/90 text-indigo-800 border-indigo-200'
-          : 'bg-[#faedcd] text-[#7f4f24] border-[#d4a373]/60';
+          : 'bg-amber-100/95 text-[#92400e] border-amber-300/70';
         return `
           <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/75 border border-white/90 shadow-sm hover:bg-white/95 transition">
             <span class="shrink-0 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold border ${badgeStyle}">
@@ -691,11 +686,9 @@
         let dateVal = '';
         let titleVal = '';
         if (row.length >= 3) {
-          // 3 欄格式：時間戳記, 日期, 活動名稱
           dateVal = row[1];
           titleVal = row[2];
         } else if (row.length === 2) {
-          // 2 欄格式：日期, 活動名稱
           dateVal = row[0];
           titleVal = row[1];
         }
@@ -719,12 +712,14 @@
       }
 
       const listEl = document.getElementById('events-list');
-      listEl.innerHTML = `
-        <div class="flex items-center justify-center gap-2 py-6 text-sm font-bold text-slate-500">
-          <span class="w-4 h-4 rounded-full border-2 border-indigo-400 border-t-transparent animate-spin"></span>
-          <span>正在同步最新活動場次...</span>
-        </div>
-      `;
+      if (listEl) {
+        listEl.innerHTML = `
+          <div class="flex items-center justify-center gap-2 py-6 text-sm font-bold text-slate-500">
+            <span class="w-4 h-4 rounded-full border-2 border-indigo-400 border-t-transparent animate-spin"></span>
+            <span>正在同步最新活動場次...</span>
+          </div>
+        `;
+      }
 
       try {
         const separator = csvUrl.includes('?') ? '&' : '?';
@@ -744,54 +739,68 @@
       }
     }
 
+    // 安全設定 DOM 文字與連結的輔助函式
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+    function setHref(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.href = value;
+    }
+
     // 初始化網頁所有文字、連結與三組獨立圖片
     function initPage() {
-      document.getElementById('footer-year').textContent = new Date().getFullYear();
-
       // 1. 幽幽（左側）
-      document.getElementById('yuyu-name').textContent = SITE_CONFIG.yuyu.name;
-      document.getElementById('yuyu-bio').textContent = SITE_CONFIG.yuyu.bio;
-      document.getElementById('yuyu-fb').href = SITE_CONFIG.yuyu.fb;
-      document.getElementById('yuyu-ig').href = SITE_CONFIG.yuyu.ig;
-      document.getElementById('yuyu-x').href = SITE_CONFIG.yuyu.twitter;
+      setText('yuyu-name', SITE_CONFIG.yuyu.name);
+      setText('yuyu-bio', SITE_CONFIG.yuyu.bio);
+      setHref('yuyu-fb', SITE_CONFIG.yuyu.fb);
+      setHref('yuyu-ig', SITE_CONFIG.yuyu.ig);
+      setHref('yuyu-x', SITE_CONFIG.yuyu.twitter);
 
-      // 上方大頭貼（標準滿版裁切，不自動去白邊）
       loadAvatarImage(document.getElementById('yuyu-avatar-img'), SITE_CONFIG.yuyu.avatarImg, FALLBACK_SVGS.yuyuHead);
-      // 對話框小頭像（自動去白邊置中）
       loadTrimmedImage(SITE_CONFIG.yuyu.headImg, FALLBACK_SVGS.yuyuHead, (url) => {
         resolvedHeads.yuyu = url;
-        if (lastDialogueIndex === -1) {
-          document.getElementById('dialogue-head-img').src = url;
+        const headImg = document.getElementById('dialogue-head-img');
+        if (headImg && lastDialogueIndex === -1) {
+          headImg.src = url;
         }
       });
-      // 互動區全身立繪（自動去白邊置中）
       loadTrimmedImage(SITE_CONFIG.yuyu.bodyImg, FALLBACK_SVGS.yuyuBody, (url) => {
-        document.getElementById('yuyu-body-img').src = url;
+        const bodyImg = document.getElementById('yuyu-body-img');
+        if (bodyImg) bodyImg.src = url;
       });
 
       // 2. 珍奶龍（右側）
-      document.getElementById('boba-name').textContent = SITE_CONFIG.boba.name;
-      document.getElementById('boba-bio').textContent = SITE_CONFIG.boba.bio;
-      document.getElementById('boba-fb').href = SITE_CONFIG.boba.fb;
-      document.getElementById('boba-ig').href = SITE_CONFIG.boba.ig;
-      document.getElementById('boba-x').href = SITE_CONFIG.boba.twitter;
+      setText('boba-name', SITE_CONFIG.boba.name);
+      setText('boba-bio', SITE_CONFIG.boba.bio);
+      setHref('boba-fb', SITE_CONFIG.boba.fb);
+      setHref('boba-ig', SITE_CONFIG.boba.ig);
+      setHref('boba-x', SITE_CONFIG.boba.twitter);
 
-      // 上方大頭貼（標準滿版裁切，不自動去白邊）
       loadAvatarImage(document.getElementById('boba-avatar-img'), SITE_CONFIG.boba.avatarImg, FALLBACK_SVGS.bobaHead);
-      // 對話框小頭像（自動去白邊置中）
       loadTrimmedImage(SITE_CONFIG.boba.headImg, FALLBACK_SVGS.bobaHead, (url) => {
         resolvedHeads.boba = url;
       });
-      // 互動區全身立繪（自動去白邊置中）
       loadTrimmedImage(SITE_CONFIG.boba.bodyImg, FALLBACK_SVGS.bobaBody, (url) => {
-        document.getElementById('boba-body-img').src = url;
+        const bodyImg = document.getElementById('boba-body-img');
+        if (bodyImg) bodyImg.src = url;
       });
 
       // 3. 共同連結
-      document.getElementById('fb-page-link').href = SITE_CONFIG.shared.fanpage;
-      document.getElementById('shop-link').href = SITE_CONFIG.shared.sellhit;
+      setHref('fb-page-link', SITE_CONFIG.shared.fanpage);
+      setHref('shop-link', SITE_CONFIG.shared.sellhit);
 
-      // 4. 載入近期場次
+      // 4. 對話框頭像錯誤備援
+      const dialogueHeadImg = document.getElementById('dialogue-head-img');
+      if (dialogueHeadImg) {
+        dialogueHeadImg.onerror = function () {
+          dialogueHeadImg.onerror = null;
+          dialogueHeadImg.src = FALLBACK_SVGS.yuyuHead;
+        };
+      }
+
+      // 5. 載入近期場次
       loadEventsFromGoogleSheet();
     }
 
@@ -840,36 +849,46 @@
       const yuyuWrap = document.getElementById('yuyu-chibi-wrap');
       const bobaWrap = document.getElementById('boba-chibi-wrap');
 
+      if (!box || !badge || !headImg || !speakerName || !textEl) return;
+
       box.classList.remove('animate-pop');
       void box.offsetWidth;
 
       speakerName.textContent = item.name;
 
       if (item.speaker === 'yuyu') {
-        headImg.src = resolvedHeads.yuyu;
+        headImg.src = resolvedHeads.yuyu || FALLBACK_SVGS.yuyuHead;
         headImg.alt = `${item.name}頭像`;
         badge.className = 'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm';
-        box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-400/75 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99] speech-pointer-left animate-pop';
+        box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-[#7c3aed]/65 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99] speech-pointer-left animate-pop';
 
-        yuyuWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(99,102,241,0.55)]');
-        yuyuWrap.classList.remove('opacity-60', 'scale-95');
-        bobaWrap.classList.add('opacity-60', 'scale-95');
-        bobaWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(212,163,115,0.65)]');
+        if (yuyuWrap) {
+          yuyuWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(124,58,237,0.5)]');
+          yuyuWrap.classList.remove('opacity-60', 'scale-95');
+        }
+        if (bobaWrap) {
+          bobaWrap.classList.add('opacity-60', 'scale-95');
+          bobaWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(217,119,6,0.55)]');
+        }
       } else {
-        headImg.src = resolvedHeads.boba;
+        headImg.src = resolvedHeads.boba || FALLBACK_SVGS.bobaHead;
         headImg.alt = `${item.name}頭像`;
-        badge.className = 'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-[#faedcd] text-[#7f4f24] border border-[#d4a373] shadow-sm';
-        box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-[#d4a373]/85 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99] speech-pointer-right animate-pop';
+        badge.className = 'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-amber-100/95 text-[#92400e] border border-amber-300 shadow-sm';
+        box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-[#d97706]/75 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99] speech-pointer-right animate-pop';
 
-        bobaWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(212,163,115,0.65)]');
-        bobaWrap.classList.remove('opacity-60', 'scale-95');
-        yuyuWrap.classList.add('opacity-60', 'scale-95');
-        yuyuWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(99,102,241,0.55)]');
+        if (bobaWrap) {
+          bobaWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(217,119,6,0.55)]');
+          bobaWrap.classList.remove('opacity-60', 'scale-95');
+        }
+        if (yuyuWrap) {
+          yuyuWrap.classList.add('opacity-60', 'scale-95');
+          yuyuWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(124,58,237,0.5)]');
+        }
       }
 
       // 流暢的打字機逐字顯示動畫
       if (typingTimer) clearInterval(typingTimer);
-      const fullText = item.text;
+      const fullText = item.text || '';
       let charIndex = 0;
       textEl.textContent = '';
       typingTimer = setInterval(() => {
@@ -886,4 +905,3 @@
   </script>
 </body>
 </html>
-            
