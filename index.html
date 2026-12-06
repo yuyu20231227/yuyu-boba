@@ -121,7 +121,7 @@
            class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-indigo-500/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
 
-        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover，不套用自動去白邊） -->
+        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover） -->
         <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-indigo-600 via-purple-500 to-sky-400 shadow-lg shadow-indigo-500/25 group-hover:scale-105 active:scale-95 transition-transform duration-300">
           <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
             <img id="yuyu-avatar-img" src="./yuyu-avatar.jpg" alt="幽幽大頭貼" class="w-full h-full object-cover object-center" />
@@ -143,7 +143,7 @@
            class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-amber-800/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d4a373] to-[#b07d4f]"></div>
 
-        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover，不套用自動去白邊） -->
+        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover） -->
         <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#9c6644] via-[#d4a373] to-[#f3d5b5] shadow-lg shadow-amber-800/20 group-hover:scale-105 active:scale-95 transition-transform duration-300">
           <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
             <img id="boba-avatar-img" src="./boba-avatar.jpg" alt="珍奶龍大頭貼" class="w-full h-full object-cover object-center" />
@@ -161,7 +161,7 @@
     </section>
 
     <!-- ==========================================
-         2. 互動說話視窗區塊（微玻璃卡片＋方案 A 頭像標籤）
+         2. 互動說話視窗區塊（微玻璃卡片＋圓形 Q 版頭像標籤）
          ========================================== -->
     <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 relative">
       <!-- 頂部紫藍漸層至奶茶色橫幅按鈕 -->
@@ -193,7 +193,7 @@
 
         <!-- 下方 RPG 風格說話視窗 -->
         <div id="dialogue-box" class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300">
-          <!-- 方案 A：左上角膠囊標籤（32px 圓形 Q 版頭像 + 角色名稱） -->
+          <!-- 左上角膠囊標籤（32px 圓形 Q 版頭像 + 角色名稱） -->
           <div class="mb-2.5">
             <div id="dialogue-badge" class="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
               <span id="dialogue-head-wrap" class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
@@ -203,7 +203,7 @@
             </div>
           </div>
 
-          <!-- 打字機台詞區（全寬不被壓縮） -->
+          <!-- 打字機台詞區 -->
           <p id="dialogue-text" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed tracking-wide min-h-[3rem]">
             點擊上方按鈕或點點我們的大頭貼與立繪，看看我們今天想說什麼吧！
           </p>
@@ -371,10 +371,9 @@
         sellhit: "https://reurl.cc/Ga2VLA"
       },
 
-      // 4. Google 表單連動設定（「接下來會去哪裡」自動同步）
-      // 步驟：在 Google 表單對應的試算表點「檔案 > 分享 > 發布到網路」，格式選「逗號分隔值 (.csv)」，
-      // 將產生的網址貼進下方引號中即可自動讀取最新活動。
-      googleSheetCsvUrl: "",
+      // 4. Google 試算表連動設定（「接下來會去哪裡」自動同步）
+      // 已填入發布 CSV 同步網址（程式亦支援自動將 /pubhtml 轉換為 /pub?output=csv）
+      googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQkBHMffKXp6PezOWyGUL1o4idZ5h5KEinbqEM14ZwrFfls8Naz-GFFadjMzZEh1cfxaQYX-naX2a-A/pub?output=csv",
 
       // 預設／備援場次（未填入 googleSheetCsvUrl 或網路離線時自動顯示）
       fallbackEvents: [
@@ -397,7 +396,7 @@
     /* ========================== 設定區結束 ========================== */
 
 
-    // 內建向量備援插畫（當本地或 GitHub 尚未放入對應 PNG 圖檔時無縫顯示，絕不破圖）
+    // 內建向量備援插畫（當本地或 GitHub 尚未放入對應圖檔時無縫顯示，絕不破圖）
     const FALLBACK_SVGS = {
       yuyuHead: "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
@@ -618,6 +617,19 @@
         .replace(/'/g, '&#039;');
     }
 
+    // 將 /pubhtml 或一般 Google 試算表發布連結正規化為 CSV 匯出網址
+    function normalizeGoogleSheetCsvUrl(rawUrl) {
+      let url = (rawUrl || '').trim();
+      if (!url) return '';
+      if (url.includes('/pubhtml')) {
+        url = url.replace('/pubhtml', '/pub');
+        url += (url.includes('?') ? '&' : '?') + 'output=csv';
+      } else if (url.endsWith('/pub') && !url.includes('output=csv')) {
+        url += (url.includes('?') ? '&' : '?') + 'output=csv';
+      }
+      return url;
+    }
+
     // 渲染場次清單（日期膠囊＋活動名稱）
     function renderEventsList(events, isFromGoogleSheet = false) {
       const listEl = document.getElementById('events-list');
@@ -654,7 +666,7 @@
       }).join('');
     }
 
-    // 解析 Google 表單匯出試算表的 CSV 格式（自動忽略第 1 列標題，支援 3 欄或 2 欄）
+    // 解析 Google 試算表匯出的 CSV 格式（自動忽略第 1 列標題，支援 2 欄或含時間戳記的 3 欄）
     function parseGoogleFormCsv(csvText) {
       const lines = csvText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(line => line.trim() !== '');
       if (lines.length <= 1) return [];
@@ -707,7 +719,7 @@
 
     // 從 Google 試算表 CSV 網址載入最新場次，失敗或未填網址時退回 fallbackEvents
     async function loadEventsFromGoogleSheet() {
-      const csvUrl = (SITE_CONFIG.googleSheetCsvUrl || '').trim();
+      const csvUrl = normalizeGoogleSheetCsvUrl(SITE_CONFIG.googleSheetCsvUrl);
       if (!csvUrl) {
         renderEventsList(SITE_CONFIG.fallbackEvents, false);
         return;
@@ -825,7 +837,7 @@
       renderDialogue(chosen.item);
     }
 
-    // 更新 RPG 說話視窗：套用方案 A（32px 圓形 Q 版頭像＋名字）、動態尖角與立繪高光
+    // 更新 RPG 說話視窗：32px 圓形 Q 版頭像＋名字、動態尖角與立繪高光
     function renderDialogue(item) {
       const box = document.getElementById('dialogue-box');
       const badge = document.getElementById('dialogue-badge');
