@@ -19,18 +19,18 @@
           },
           animation: {
             'blob': 'blob 8s infinite alternate',
-            'pop': 'pop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
             'float': 'float 3s ease-in-out infinite',
             'bounce-slow': 'bounceSlow 2.6s ease-in-out infinite'
           },
           keyframes: {
             blob: {
               '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '50%': { transform: 'translate(20px, -25px) scale(1.08)' },
-              '100%': { transform: 'translate(-15px, 15px) scale(0.95)' },
+              '50%': { transform: 'translate(18px, -22px) scale(1.07)' },
+              '100%': { transform: 'translate(-14px, 14px) scale(0.95)' },
             },
             pop: {
-              '0%': { opacity: '0', transform: 'scale(0.95) translateY(6px)' },
+              '0%': { opacity: '0', transform: 'scale(0.96) translateY(5px)' },
               '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
             },
             float: {
@@ -49,28 +49,28 @@
   <style>
     /* 半透明微玻璃質感 (Glassmorphism) */
     .glass-card {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.66);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow: 0 8px 32px rgba(79, 70, 229, 0.08), 0 4px 16px rgba(156, 102, 68, 0.06);
     }
     .glass-btn {
-      background: rgba(255, 255, 255, 0.74);
+      background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
     .glass-btn:hover {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
     }
     .glass-btn:active {
       transform: scale(0.97);
     }
-    /* RPG 說話視窗頂部尖角（指向左側幽幽立繪或右側珍奶龍立繪） */
+    /* RPG 說話視窗頂部尖角（指向左側幽幽或右側珍奶龍） */
     .speech-pointer-left::before {
       content: '';
       position: absolute;
@@ -79,8 +79,8 @@
       width: 18px;
       height: 18px;
       background: rgba(255, 255, 255, 0.96);
-      border-top: 2px solid rgba(129, 140, 248, 0.75);
-      border-left: 2px solid rgba(129, 140, 248, 0.75);
+      border-top: 2px solid rgba(129, 140, 248, 0.78);
+      border-left: 2px solid rgba(129, 140, 248, 0.78);
       transform: rotate(45deg);
       border-top-left-radius: 4px;
     }
@@ -92,8 +92,8 @@
       width: 18px;
       height: 18px;
       background: rgba(255, 255, 255, 0.96);
-      border-top: 2px solid rgba(212, 163, 115, 0.85);
-      border-right: 2px solid rgba(212, 163, 115, 0.85);
+      border-top: 2px solid rgba(212, 163, 115, 0.88);
+      border-right: 2px solid rgba(212, 163, 115, 0.88);
       transform: rotate(-45deg);
       border-top-right-radius: 4px;
     }
@@ -101,34 +101,35 @@
 </head>
 <body class="min-h-screen relative overflow-x-hidden text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
 
-  <!-- 動態雙色柔和光暈背景（紫藍 × 奶茶色） -->
+  <!-- 柔和紫藍 × 奶茶色雙色光暈背景 -->
   <div class="fixed inset-0 -z-10 bg-gradient-to-br from-[#eef2ff] via-[#f8f5f2] to-[#faedcd]">
     <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-indigo-400/30 blur-3xl animate-blob"></div>
     <div class="absolute top-1/3 -right-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-amber-400/25 blur-3xl animate-blob" style="animation-delay: 2s;"></div>
     <div class="absolute -bottom-28 left-1/4 w-96 h-96 rounded-full bg-purple-300/25 blur-3xl animate-blob" style="animation-delay: 4s;"></div>
   </div>
 
-  <!-- 主容器：手機優先垂直排版 -->
-  <main class="max-w-lg mx-auto px-4 pt-7 pb-12 sm:pt-10 space-y-4">
+  <!-- 主容器：手機優先垂直單欄排版 (最大寬度 480px) -->
+  <main class="max-w-[480px] mx-auto px-4 pt-7 pb-12 sm:pt-10 space-y-4">
 
     <!-- ==========================================
-         第一層：雙人主視覺區（左側幽幽 / 右側珍奶龍）
+         1. 雙人主視覺卡片（左側幽幽 / 右側珍奶龍）
          ========================================== -->
     <section class="grid grid-cols-2 gap-3 sm:gap-4">
-      <!-- 左側：幽幽 (紫藍色系) -->
-      <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group">
+      <!-- 左側：幽幽（紫藍色系） -->
+      <div onclick="triggerCharacterInteraction('yuyu')" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('yuyu');}"
+           class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-indigo-500/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
 
-        <!-- 醒目圓形大頭貼相框（96px × 96px）＋角落星標徽章 -->
-        <button type="button" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽的大頭貼！"
-                class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-indigo-600 via-purple-500 to-sky-400 shadow-lg shadow-indigo-500/25 group-hover:scale-105 active:scale-95 transition-transform duration-300 cursor-pointer focus:outline-none">
-          <div class="w-full h-full rounded-full bg-white/95 overflow-hidden flex items-center justify-center ring-2 ring-white/80">
-            <img id="yuyu-avatar-img" src="./yuyu-head.png" alt="幽幽大頭貼" class="w-full h-full object-contain p-1" />
+        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover，不套用自動去白邊） -->
+        <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-indigo-600 via-purple-500 to-sky-400 shadow-lg shadow-indigo-500/25 group-hover:scale-105 active:scale-95 transition-transform duration-300">
+          <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
+            <img id="yuyu-avatar-img" src="./yuyu-avatar.png" alt="幽幽大頭貼" class="w-full h-full object-cover object-center" />
           </div>
           <span class="absolute -bottom-0.5 -right-0.5 w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs flex items-center justify-center shadow-md ring-2 ring-white">
             ✦
           </span>
-        </button>
+        </div>
 
         <h1 id="yuyu-name" class="text-lg sm:text-xl font-black text-indigo-950 tracking-wide mb-1">幽幽</h1>
         <p id="yuyu-bio" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
@@ -136,20 +137,21 @@
         </p>
       </div>
 
-      <!-- 右側：珍奶龍 (奶茶色系) -->
-      <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group">
+      <!-- 右側：珍奶龍（奶茶色系） -->
+      <div onclick="triggerCharacterInteraction('boba')" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('boba');}"
+           class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-amber-800/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d4a373] to-[#b07d4f]"></div>
 
-        <!-- 醒目圓形大頭貼相框（96px × 96px）＋角落珍珠徽章 -->
-        <button type="button" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍的大頭貼！"
-                class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#9c6644] via-[#d4a373] to-[#f3d5b5] shadow-lg shadow-amber-800/20 group-hover:scale-105 active:scale-95 transition-transform duration-300 cursor-pointer focus:outline-none">
-          <div class="w-full h-full rounded-full bg-white/95 overflow-hidden flex items-center justify-center ring-2 ring-white/80">
-            <img id="boba-avatar-img" src="./boba-head.png" alt="珍奶龍大頭貼" class="w-full h-full object-contain p-1" />
+        <!-- 96px 圓形大頭貼（標準滿版裁切 object-cover，不套用自動去白邊） -->
+        <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#9c6644] via-[#d4a373] to-[#f3d5b5] shadow-lg shadow-amber-800/20 group-hover:scale-105 active:scale-95 transition-transform duration-300">
+          <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
+            <img id="boba-avatar-img" src="./boba-avatar.png" alt="珍奶龍大頭貼" class="w-full h-full object-cover object-center" />
           </div>
           <span class="absolute -bottom-0.5 -right-0.5 w-7 h-7 rounded-full bg-gradient-to-br from-[#7f4f24] to-[#432818] text-amber-100 text-xs flex items-center justify-center shadow-md ring-2 ring-white">
             🧋
           </span>
-        </button>
+        </div>
 
         <h2 id="boba-name" class="text-lg sm:text-xl font-black text-[#583101] tracking-wide mb-1">珍奶龍</h2>
         <p id="boba-bio" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
@@ -159,49 +161,57 @@
     </section>
 
     <!-- ==========================================
-         第二層：RPG 風格互動說話視窗（無語音功能＋雙角色立繪）
+         2. 互動說話視窗區塊（微玻璃卡片＋方案 A 頭像標籤）
          ========================================== -->
     <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 relative">
-      <!-- 滿版互動觸發按鈕 -->
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="triggerRandomInteraction()"
-                class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-[#c89666] hover:from-indigo-600 hover:to-[#b58354] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
-          <span class="text-lg animate-float">💬</span>
-          <span>互動對話</span>
-          <span class="ml-1 text-xs font-extrabold bg-white/25 px-2.5 py-0.5 rounded-full">點我互動 ↻</span>
-        </button>
-      </div>
+      <!-- 頂部紫藍漸層至奶茶色橫幅按鈕 -->
+      <button type="button" onclick="triggerRandomInteraction()"
+              class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-[#c89666] hover:from-indigo-600 hover:to-[#b58354] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <span class="text-lg animate-float">💬</span>
+        <span>互動對話</span>
+        <span class="ml-1 text-xs font-extrabold bg-white/25 px-2.5 py-0.5 rounded-full">點我互動 ↻</span>
+      </button>
 
-      <!-- 雙角色立繪小舞台（左側幽幽立繪、右側珍奶龍立繪） -->
+      <!-- 中間左右站立角色 Q 版立繪（左：幽幽 / 右：珍奶龍） -->
       <div class="pt-1">
         <div class="grid grid-cols-2 gap-2 px-2 -mb-2 relative z-10 pointer-events-none">
-          <!-- 左側立繪：幽幽 (yuyu-body.png) -->
+          <!-- 左側立繪：幽幽 -->
           <div class="flex justify-center">
-            <div id="yuyu-chibi-wrap" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽" class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-              <img id="yuyu-full-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <div id="yuyu-chibi-wrap" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽"
+                 class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
+              <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
             </div>
           </div>
-          <!-- 右側立繪：珍奶龍 (boba-body.png) -->
+          <!-- 右側立繪：珍奶龍 -->
           <div class="flex justify-center">
-            <div id="boba-chibi-wrap" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍" class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-              <img id="boba-full-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <div id="boba-chibi-wrap" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍"
+                 class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
+              <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
             </div>
           </div>
         </div>
 
-        <!-- RPG 風格說話對話框 -->
+        <!-- 下方 RPG 風格說話視窗 -->
         <div id="dialogue-box" class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300">
-          <div class="flex flex-col sm:flex-row sm:items-start gap-2.5">
-            <span id="dialogue-badge" class="self-start shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100 text-indigo-800 border border-indigo-200">
-              ✨ 幽幽 ＆ 珍奶龍
-            </span>
-            <p id="dialogue-text" class="flex-1 text-sm sm:text-base font-bold text-slate-800 leading-relaxed tracking-wide min-h-[3rem] pt-0.5">
-              點擊上方按鈕或點點我們的大頭貼與立繪，看看我們今天想說什麼吧！
-            </p>
+          <!-- 方案 A：左上角膠囊標籤（32px 圓形 Q 版頭像 + 角色名稱） -->
+          <div class="mb-2.5">
+            <div id="dialogue-badge" class="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
+              <span id="dialogue-head-wrap" class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+                <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-contain p-0.5" />
+              </span>
+              <span id="dialogue-speaker-name">幽幽 ＆ 珍奶龍</span>
+            </div>
           </div>
 
-          <div class="flex justify-end mt-2">
-            <button type="button" onclick="triggerRandomInteraction()" class="text-xs font-bold px-3 py-1 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition flex items-center gap-1 cursor-pointer">
+          <!-- 打字機台詞區（全寬不被壓縮） -->
+          <p id="dialogue-text" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed tracking-wide min-h-[3rem]">
+            點擊上方按鈕或點點我們的大頭貼與立繪，看看我們今天想說什麼吧！
+          </p>
+
+          <!-- 右下角換一句按鈕 -->
+          <div class="flex justify-end mt-2.5">
+            <button type="button" onclick="triggerRandomInteraction()"
+                    class="text-xs font-bold px-3 py-1 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition flex items-center gap-1 cursor-pointer">
               <span>換一句</span>
               <span>↻</span>
             </button>
@@ -211,7 +221,7 @@
     </section>
 
     <!-- ==========================================
-         第三層：共同 FB 粉專滿版橫幅
+         3. 共同粉專橫幅按鈕
          ========================================== -->
     <section>
       <a id="fb-page-link" href="https://www.facebook.com/profile.php?id=61591873587906" target="_blank" rel="noopener noreferrer"
@@ -219,15 +229,15 @@
         <span class="w-8 h-8 rounded-xl bg-[#1877F2]/15 text-[#1877F2] flex items-center justify-center group-hover:scale-110 transition-transform">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </span>
-        <span>共同粉專（Facebook）</span>
+        <span>共同粉專 (Facebook)</span>
       </a>
     </section>
 
     <!-- ==========================================
-         第四層：個人社群傳送門（左右並排 2 欄）
+         4. 個人社群傳送門（左右並排 2 欄）
          ========================================== -->
     <section class="grid grid-cols-2 gap-3 sm:gap-4">
-      <!-- 左欄：幽幽個人社群 (紫藍風格) -->
+      <!-- 左欄：幽幽的社群（紫藍色調） -->
       <div class="space-y-2.5">
         <div class="text-center">
           <span class="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-100/85 px-2.5 py-0.5 rounded-full border border-indigo-200/80">
@@ -254,7 +264,7 @@
         </a>
       </div>
 
-      <!-- 右欄：珍奶龍個人社群 (奶茶風格) -->
+      <!-- 右欄：珍奶龍的社群（奶茶色調） -->
       <div class="space-y-2.5">
         <div class="text-center">
           <span class="inline-block text-[11px] font-bold text-[#7f4f24] bg-[#faedcd]/95 px-2.5 py-0.5 rounded-full border border-[#d4a373]/60">
@@ -283,13 +293,13 @@
     </section>
 
     <!-- ==========================================
-         第五層：賣貨便滿版橫幅
+         5. 周邊賣場橫幅按鈕（賣貨便）
          ========================================== -->
     <section>
       <a id="shop-link" href="https://reurl.cc/Ga2VLA" target="_blank" rel="noopener noreferrer"
-         class="glass-btn w-full py-4 px-5 rounded-2xl flex items-center justify-center gap-3 font-extrabold text-base sm:text-lg text-slate-800 bg-gradient-to-r from-white/80 via-amber-50/80 to-indigo-50/80 border-white shadow-md group">
-        <span class="text-xl group-hover:rotate-12 transition-transform">🛍️</span>
-        <span>賣貨便周邊賣場</span>
+         class="glass-btn w-full py-4 px-5 rounded-2xl flex items-center justify-center gap-3 font-extrabold text-base sm:text-lg text-slate-800 bg-gradient-to-r from-white/85 via-amber-50/85 to-indigo-50/85 border-white shadow-md group">
+        <span class="text-xl group-hover:rotate-12 transition-transform">🛒</span>
+        <span>賣貨便</span>
         <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
@@ -297,7 +307,7 @@
     </section>
 
     <!-- ==========================================
-         第六層：接下來會去哪裡（支援 Google 表單 -> Google 試算表 CSV 自動同步）
+         6. 「接下來會去哪裡」活動預告卡片
          ========================================== -->
     <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200/70 pb-3">
@@ -314,7 +324,7 @@
       <div id="events-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- 極簡雙角色版權頁尾 -->
+    <!-- 頁尾 -->
     <footer class="pt-2 text-center">
       <p class="text-xs font-medium text-slate-500/85">
         © <span id="footer-year"></span> 幽幽 ＆ 珍奶龍 All Rights Reserved.
@@ -326,16 +336,18 @@
   <script>
     /* =========================================================================
        【中文設定區 SITE_CONFIG】
-       以後在 GitHub 上想改圖片檔名、簡介、連結、互動台詞或連動 Google 表單，
-       只要直接修改下面這個區塊即可！
+       所有圖片檔名、簡介、社群網址、互動台詞、Google 試算表網址與預設場次都在這裡，
+       直接在 GitHub 網頁版點選編輯（鉛筆圖示）修改後儲存即可更新網站！
        ========================================================================= */
     const SITE_CONFIG = {
       // 1. 幽幽設定（左側角色，紫藍色系）
+      // 三組圖片各自獨立：換大頭貼只要覆蓋 yuyu-avatar.png，不會影響對話框與立繪
       yuyu: {
         name: "幽幽",
         bio: "小魚龍幽幽向你報到 !!",
-        headImg: "./yuyu-head.png",   // 幽幽大頭貼檔名（放在與 index.html 同一資料夾）
-        bodyImg: "./yuyu-body.png",   // 幽幽 Q 版立繪檔名
+        avatarImg: "./yuyu-avatar.png", // 上方圓形大頭貼（滿版裁切 object-cover）
+        headImg: "./yuyu-head.png",     // 對話框左上角 Q 版小頭像（自動去白邊置中）
+        bodyImg: "./yuyu-body.png",     // 互動區全身立繪（自動去白邊置中）
         fb: "https://www.facebook.com/profile.php?id=61581884656069",
         ig: "https://www.instagram.com/furryyuyu2025/",
         twitter: "https://x.com/yuuuu_furry"
@@ -345,8 +357,9 @@
       boba: {
         name: "珍奶龍",
         bio: "要來一杯珍珠奶茶嗎?",
-        headImg: "./boba-head.png",   // 珍奶龍大頭貼檔名（放在與 index.html 同一資料夾）
-        bodyImg: "./boba-body.png",   // 珍奶龍 Q 版立繪檔名
+        avatarImg: "./boba-avatar.png", // 上方圓形大頭貼（滿版裁切 object-cover）
+        headImg: "./boba-head.png",     // 對話框左上角 Q 版小頭像（自動去白邊置中）
+        bodyImg: "./boba-body.png",     // 互動區全身立繪（自動去白邊置中）
         fb: "https://www.facebook.com/hung.hsueh.lai",
         ig: "https://www.instagram.com/fecccc9999/",
         twitter: "https://x.com/dragonbubbletea"
@@ -358,12 +371,12 @@
         sellhit: "https://reurl.cc/Ga2VLA"
       },
 
-      // 4. Google 表單連動設定（最下方「接下來會去哪裡」自動同步）
-      // 使用方式：建立一個只有「日期」與「活動名稱」兩題的 Google 表單 -> 點選「回覆」分頁的綠色試算表圖示 ->
-      // 在 Google 試算表點「檔案 > 分享 > 發布到網路」，格式選「逗號分隔值 (.csv)」，將產生的網址貼進下方引號內即可！
+      // 4. Google 表單連動設定（「接下來會去哪裡」自動同步）
+      // 步驟：在 Google 表單對應的試算表點「檔案 > 分享 > 發布到網路」，格式選「逗號分隔值 (.csv)」，
+      // 將產生的網址貼進下方引號中即可自動讀取最新活動。
       googleSheetCsvUrl: "",
 
-      // 預設／備援場次（當尚未設定 googleSheetCsvUrl 或網路離線時自動顯示以下活動）
+      // 預設／備援場次（未填入 googleSheetCsvUrl 或網路離線時自動顯示）
       fallbackEvents: [
         { date: "2/19-2/21", title: "以茶會毛2027" },
         { date: "3/27-3/28", title: "粉絲回饋露營活動" }
@@ -384,36 +397,30 @@
     /* ========================== 設定區結束 ========================== */
 
 
-    // 高還原 Q 版向量備援插畫（當 GitHub 資料夾尚未放入 PNG 檔時自動無縫補上，絕不破圖）
+    // 內建向量備援插畫（當本地或 GitHub 尚未放入對應 PNG 圖檔時無縫顯示，絕不破圖）
     const FALLBACK_SVGS = {
-      yuyuAvatar: "data:image/svg+xml;utf8," + encodeURIComponent(`
+      yuyuHead: "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
           <g transform="translate(0, 6)">
-            <!-- 雙耳 -->
             <path d="M44 90 L32 30 L84 58 Z" fill="#a8d5e5" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>
             <path d="M39 41 L68 58 L46 75 Z" fill="#1e293b"/>
             <path d="M48 64 L64 60 L54 78 Z" fill="#ffffff"/>
             <path d="M156 90 L168 30 L116 58 Z" fill="#a8d5e5" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>
             <path d="M161 41 L132 58 L154 75 Z" fill="#1e293b"/>
             <path d="M152 64 L136 60 L146 78 Z" fill="#ffffff"/>
-            <!-- 臉龐外輪廓 -->
             <path d="M34 106 Q24 120 42 126 Q32 140 56 146 Q100 158 144 146 Q168 140 158 126 Q176 120 166 106 Q162 62 100 62 Q38 62 34 106 Z" fill="#9bcbe0" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>
-            <!-- 臉頰白色絨毛 -->
             <path d="M42 126 Q66 122 76 138 Q100 154 124 138 Q134 122 158 126 Q164 140 142 146 Q100 156 58 146 Q36 140 42 126 Z" fill="#ffffff"/>
-            <!-- 額頭深藍灰毛髮與雙龍角 -->
             <path d="M74 68 Q84 40 102 52 Q116 40 126 68 Q106 84 100 88 Q94 84 74 68 Z" fill="#232c3d" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
             <circle cx="75" cy="72" r="10.5" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
             <circle cx="75" cy="91" r="9" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
             <circle cx="125" cy="72" r="10.5" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
             <circle cx="125" cy="91" r="9" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
-            <!-- 湖水藍雙眼 -->
             <ellipse cx="72" cy="117" rx="13.5" ry="11.5" fill="#0e7490" stroke="#1e293b" stroke-width="4.5"/>
             <circle cx="75" cy="115" r="5" fill="#ffffff"/>
             <line x1="56" y1="107" x2="86" y2="107" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
             <ellipse cx="128" cy="117" rx="13.5" ry="11.5" fill="#0e7490" stroke="#1e293b" stroke-width="4.5"/>
             <circle cx="131" cy="115" r="5" fill="#ffffff"/>
             <line x1="114" y1="107" x2="144" y2="107" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-            <!-- 腮紅與吐舌 -->
             <rect x="46" y="129" width="15" height="7" rx="3.5" fill="#fda4af" opacity="0.8"/>
             <rect x="139" y="129" width="15" height="7" rx="3.5" fill="#fda4af" opacity="0.8"/>
             <ellipse cx="100" cy="122" rx="11" ry="7" fill="#6488ea"/>
@@ -422,30 +429,24 @@
           </g>
         </svg>
       `),
-      bobaAvatar: "data:image/svg+xml;utf8," + encodeURIComponent(`
+      bobaHead: "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
           <g transform="translate(0, 6)">
-            <!-- 雙耳 -->
             <path d="M44 90 L32 30 L84 58 Z" fill="#9c6b43" stroke="#291d18" stroke-width="6" stroke-linejoin="round"/>
             <path d="M42 46 L66 60 L48 76 Z" fill="#ffffff"/>
             <path d="M156 90 L168 30 L116 58 Z" fill="#9c6b43" stroke="#291d18" stroke-width="6" stroke-linejoin="round"/>
             <path d="M158 46 L134 60 L152 76 Z" fill="#ffffff"/>
-            <!-- 臉龐外輪廓 -->
             <path d="M34 106 Q24 120 42 126 Q32 140 56 146 Q100 158 144 146 Q168 140 158 126 Q176 120 166 106 Q162 62 100 62 Q38 62 34 106 Z" fill="#b68963" stroke="#291d18" stroke-width="6" stroke-linejoin="round"/>
-            <!-- 臉頰白色絨毛 -->
             <path d="M42 126 Q66 122 76 138 Q100 154 124 138 Q134 122 158 126 Q164 140 142 146 Q100 156 58 146 Q36 140 42 126 Z" fill="#ffffff"/>
-            <!-- 黑糖珍珠雙圓角＋奶蓋劉海 -->
             <circle cx="71" cy="76" r="13.5" fill="#231f20" stroke="#291d18" stroke-width="5"/>
             <circle cx="129" cy="76" r="13.5" fill="#231f20" stroke="#291d18" stroke-width="5"/>
             <path d="M72 64 Q86 40 104 52 Q118 42 128 66 Q110 82 100 85 Q88 82 72 64 Z" fill="#fef3c7" stroke="#291d18" stroke-width="4.5" stroke-linejoin="round"/>
-            <!-- 琥珀金雙眼 -->
             <ellipse cx="72" cy="117" rx="13.5" ry="11.5" fill="#d97706" stroke="#291d18" stroke-width="4.5"/>
             <circle cx="75" cy="115" r="5" fill="#ffffff"/>
             <line x1="56" y1="107" x2="86" y2="107" stroke="#291d18" stroke-width="5" stroke-linecap="round"/>
             <ellipse cx="128" cy="117" rx="13.5" ry="11.5" fill="#d97706" stroke="#291d18" stroke-width="4.5"/>
             <circle cx="131" cy="115" r="5" fill="#ffffff"/>
             <line x1="114" y1="107" x2="144" y2="107" stroke="#291d18" stroke-width="5" stroke-linecap="round"/>
-            <!-- 腮紅與小黃舌頭 -->
             <rect x="46" y="129" width="15" height="7" rx="3.5" fill="#fca5a5" opacity="0.8"/>
             <rect x="139" y="129" width="15" height="7" rx="3.5" fill="#fca5a5" opacity="0.8"/>
             <ellipse cx="100" cy="122" rx="11" ry="7" fill="#78350f"/>
@@ -507,27 +508,45 @@
       `)
     };
 
+    // 暫存已裁切好的對話框小頭像 DataURL，避免每次切換對話重複運算
+    const resolvedHeads = {
+      yuyu: FALLBACK_SVGS.yuyuHead,
+      boba: FALLBACK_SVGS.bobaHead
+    };
+
     let lastDialogueIndex = -1;
     let typingTimer = null;
 
-    // 載入圖片並自動裁切掉多餘空白／白邊，確保人物在大頭貼圓框與立繪中完美置中
-    function loadSmartImage(imgEl, src, fallbackSvg) {
+    // 載入「上方大頭貼 (avatar)」：標準滿版裁切，不做去白邊，載入失敗則顯示備援向量圖
+    function loadAvatarImage(imgEl, src, fallbackSvg) {
       if (!src) {
         imgEl.src = fallbackSvg;
         return;
       }
+      imgEl.onerror = function () {
+        imgEl.onerror = null;
+        imgEl.src = fallbackSvg;
+      };
+      imgEl.src = src;
+    }
 
+    // 載入「Q 版頭像 (head) 與全身立繪 (body)」：自動偵測並裁切多餘透明/白色邊界並置中
+    function loadTrimmedImage(src, fallbackSvg, onReady) {
+      if (!src) {
+        onReady(fallbackSvg);
+        return;
+      }
       const loader = new Image();
       loader.onload = function () {
         try {
           const trimmed = trimWhitespaceSafely(loader);
-          imgEl.src = trimmed || src;
+          onReady(trimmed || src);
         } catch (e) {
-          imgEl.src = src;
+          onReady(src);
         }
       };
       loader.onerror = function () {
-        imgEl.src = fallbackSvg;
+        onReady(fallbackSvg);
       };
       loader.src = src;
     }
@@ -635,13 +654,12 @@
       }).join('');
     }
 
-    // 解析 Google 表單匯出試算表的 CSV 格式（支援雙引號與逗號）
+    // 解析 Google 表單匯出試算表的 CSV 格式（自動忽略第 1 列標題，支援 3 欄或 2 欄）
     function parseGoogleFormCsv(csvText) {
       const lines = csvText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(line => line.trim() !== '');
       if (lines.length <= 1) return [];
 
       const parsedEvents = [];
-      // 跳過第 0 行標題列（時間戳記, 日期, 活動名稱）
       for (let i = 1; i < lines.length; i++) {
         const row = [];
         let current = '';
@@ -665,14 +683,14 @@
         }
         row.push(current.trim());
 
-        // Google 表單試算表預設第 1 欄為「時間戳記」，第 2 欄為「日期」，第 3 欄為「活動名稱」
-        // 若使用者手動建表只有兩欄，則自動改讀第 1 欄與第 2 欄
         let dateVal = '';
         let titleVal = '';
         if (row.length >= 3) {
+          // 3 欄格式：時間戳記, 日期, 活動名稱
           dateVal = row[1];
           titleVal = row[2];
         } else if (row.length === 2) {
+          // 2 欄格式：日期, 活動名稱
           dateVal = row[0];
           titleVal = row[1];
         }
@@ -687,7 +705,7 @@
       return parsedEvents;
     }
 
-    // 從 Google 試算表 CSV 網址載入最新場次，失敗或未填網址時平滑降級為 fallbackEvents
+    // 從 Google 試算表 CSV 網址載入最新場次，失敗或未填網址時退回 fallbackEvents
     async function loadEventsFromGoogleSheet() {
       const csvUrl = (SITE_CONFIG.googleSheetCsvUrl || '').trim();
       if (!csvUrl) {
@@ -704,7 +722,6 @@
       `;
 
       try {
-        // 加上時間參數避免瀏覽器快取舊表單資料
         const separator = csvUrl.includes('?') ? '&' : '?';
         const response = await fetch(`${csvUrl}${separator}t=${Date.now()}`, { cache: 'no-store' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -718,12 +735,11 @@
           renderEventsList(SITE_CONFIG.fallbackEvents, false);
         }
       } catch (err) {
-        // 抓取失敗時靜默退回預設場次，確保訪客永遠看得到完整活動資訊
         renderEventsList(SITE_CONFIG.fallbackEvents, false);
       }
     }
 
-    // 初始化網頁所有內容
+    // 初始化網頁所有文字、連結與三組獨立圖片
     function initPage() {
       document.getElementById('footer-year').textContent = new Date().getFullYear();
 
@@ -733,8 +749,20 @@
       document.getElementById('yuyu-fb').href = SITE_CONFIG.yuyu.fb;
       document.getElementById('yuyu-ig').href = SITE_CONFIG.yuyu.ig;
       document.getElementById('yuyu-x').href = SITE_CONFIG.yuyu.twitter;
-      loadSmartImage(document.getElementById('yuyu-avatar-img'), SITE_CONFIG.yuyu.headImg, FALLBACK_SVGS.yuyuAvatar);
-      loadSmartImage(document.getElementById('yuyu-full-img'), SITE_CONFIG.yuyu.bodyImg, FALLBACK_SVGS.yuyuBody);
+
+      // 上方大頭貼（標準滿版裁切，不自動去白邊）
+      loadAvatarImage(document.getElementById('yuyu-avatar-img'), SITE_CONFIG.yuyu.avatarImg, FALLBACK_SVGS.yuyuHead);
+      // 對話框小頭像（自動去白邊置中）
+      loadTrimmedImage(SITE_CONFIG.yuyu.headImg, FALLBACK_SVGS.yuyuHead, (url) => {
+        resolvedHeads.yuyu = url;
+        if (lastDialogueIndex === -1) {
+          document.getElementById('dialogue-head-img').src = url;
+        }
+      });
+      // 互動區全身立繪（自動去白邊置中）
+      loadTrimmedImage(SITE_CONFIG.yuyu.bodyImg, FALLBACK_SVGS.yuyuBody, (url) => {
+        document.getElementById('yuyu-body-img').src = url;
+      });
 
       // 2. 珍奶龍（右側）
       document.getElementById('boba-name').textContent = SITE_CONFIG.boba.name;
@@ -742,18 +770,27 @@
       document.getElementById('boba-fb').href = SITE_CONFIG.boba.fb;
       document.getElementById('boba-ig').href = SITE_CONFIG.boba.ig;
       document.getElementById('boba-x').href = SITE_CONFIG.boba.twitter;
-      loadSmartImage(document.getElementById('boba-avatar-img'), SITE_CONFIG.boba.headImg, FALLBACK_SVGS.bobaAvatar);
-      loadSmartImage(document.getElementById('boba-full-img'), SITE_CONFIG.boba.bodyImg, FALLBACK_SVGS.bobaBody);
+
+      // 上方大頭貼（標準滿版裁切，不自動去白邊）
+      loadAvatarImage(document.getElementById('boba-avatar-img'), SITE_CONFIG.boba.avatarImg, FALLBACK_SVGS.bobaHead);
+      // 對話框小頭像（自動去白邊置中）
+      loadTrimmedImage(SITE_CONFIG.boba.headImg, FALLBACK_SVGS.bobaHead, (url) => {
+        resolvedHeads.boba = url;
+      });
+      // 互動區全身立繪（自動去白邊置中）
+      loadTrimmedImage(SITE_CONFIG.boba.bodyImg, FALLBACK_SVGS.bobaBody, (url) => {
+        document.getElementById('boba-body-img').src = url;
+      });
 
       // 3. 共同連結
       document.getElementById('fb-page-link').href = SITE_CONFIG.shared.fanpage;
       document.getElementById('shop-link').href = SITE_CONFIG.shared.sellhit;
 
-      // 4. 載入近期場次（優先嘗試 Google 表單試算表 CSV，否則顯示備援場次）
+      // 4. 載入近期場次
       loadEventsFromGoogleSheet();
     }
 
-    // 隨機抽取一句對話（不與上一句重複）
+    // 隨機抽取一句對話（保證不與上一句重複）
     function triggerRandomInteraction() {
       const list = SITE_CONFIG.dialogues;
       if (!list || list.length === 0) return;
@@ -788,10 +825,12 @@
       renderDialogue(chosen.item);
     }
 
-    // 在 RPG 對話框中顯示台詞、指向尖角與角色立繪高光
+    // 更新 RPG 說話視窗：套用方案 A（32px 圓形 Q 版頭像＋名字）、動態尖角與立繪高光
     function renderDialogue(item) {
       const box = document.getElementById('dialogue-box');
       const badge = document.getElementById('dialogue-badge');
+      const headImg = document.getElementById('dialogue-head-img');
+      const speakerName = document.getElementById('dialogue-speaker-name');
       const textEl = document.getElementById('dialogue-text');
       const yuyuWrap = document.getElementById('yuyu-chibi-wrap');
       const bobaWrap = document.getElementById('boba-chibi-wrap');
@@ -799,10 +838,12 @@
       box.classList.remove('animate-pop');
       void box.offsetWidth;
 
+      speakerName.textContent = item.name;
+
       if (item.speaker === 'yuyu') {
-        // 幽幽立繪在左側 -> 對話框尖角指向左上方
-        badge.textContent = `🐉 ${item.name}`;
-        badge.className = 'self-start shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100 text-indigo-800 border border-indigo-200';
+        headImg.src = resolvedHeads.yuyu;
+        headImg.alt = `${item.name}頭像`;
+        badge.className = 'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm';
         box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-400/75 shadow-lg transition-all duration-300 speech-pointer-left animate-pop';
 
         yuyuWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(99,102,241,0.55)]');
@@ -810,9 +851,9 @@
         bobaWrap.classList.add('opacity-60', 'scale-95');
         bobaWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(212,163,115,0.65)]');
       } else {
-        // 珍奶龍立繪在右側 -> 對話框尖角指向右上方
-        badge.textContent = `🧋 ${item.name}`;
-        badge.className = 'self-start shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-black bg-[#faedcd] text-[#7f4f24] border border-[#d4a373]';
+        headImg.src = resolvedHeads.boba;
+        headImg.alt = `${item.name}頭像`;
+        badge.className = 'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-[#faedcd] text-[#7f4f24] border border-[#d4a373] shadow-sm';
         box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-[#d4a373]/85 shadow-lg transition-all duration-300 speech-pointer-right animate-pop';
 
         bobaWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(212,163,115,0.65)]');
@@ -821,7 +862,7 @@
         yuyuWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(99,102,241,0.55)]');
       }
 
-      // 逐字打字機動畫
+      // 流暢的打字機逐字顯示動畫
       if (typingTimer) clearInterval(typingTimer);
       const fullText = item.text;
       let charIndex = 0;
