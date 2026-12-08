@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>幽幽 ＆ 珍奶龍｜雙人自我介紹與社群整合頁</title>
+  <title>幽幽 ＆ 珍奶龍</title>
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 載入 Google Fonts: Noto Sans TC 與 Inter -->
@@ -84,16 +84,33 @@
     }
     /* 說話中立繪發光放大效果 */
     .sprite-active-yuyu {
-      transform: scale(1.08) translateY(-4px);
-      filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.5));
+      transform: scale(1.12) translateY(-6px);
+      filter: drop-shadow(0 0 14px rgba(124, 58, 237, 0.55));
     }
     .sprite-active-boba {
-      transform: scale(1.08) translateY(-4px);
-      filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.55));
+      transform: scale(1.12) translateY(-6px);
+      filter: drop-shadow(0 0 14px rgba(217, 119, 6, 0.6));
     }
     .sprite-inactive {
-      opacity: 0.75;
-      transform: scale(0.96);
+      opacity: 0.78;
+      transform: scale(0.95);
+    }
+    /* 對話框頭像圓框：確保內容物絕對水平與垂直置中 */
+    .head-crop-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 9999px;
+      background-color: #ffffff;
+    }
+    .head-crop-img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
     }
   </style>
 </head>
@@ -232,18 +249,18 @@
          4. RPG 互動對話區（無頂部漸層條、無按鈕、無語音）
          ========================================== -->
     <section class="glass-card rounded-3xl p-4 sm:p-5 relative">
-      <!-- 左右站立角色立繪（左：幽幽 / 右：珍奶龍） -->
-      <div class="grid grid-cols-2 gap-2 px-1 -mb-3 relative z-10 pointer-events-none">
-        <div class="flex justify-center">
+      <!-- 左右站立角色立繪（左：幽幽 / 右：珍奶龍，紅圈放大） -->
+      <div class="grid grid-cols-2 gap-2 px-0.5 -mb-2 relative z-10 pointer-events-none">
+        <div class="flex justify-center items-end">
           <div id="yuyu-chibi-wrap" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽"
                class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-32 h-32 sm:w-36 sm:h-36 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-md hover:scale-105 transition-transform" />
           </div>
         </div>
-        <div class="flex justify-center">
+        <div class="flex justify-center items-end">
           <div id="boba-chibi-wrap" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍"
                class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-32 h-32 sm:w-36 sm:h-36 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-md hover:scale-105 transition-transform" />
           </div>
         </div>
       </div>
@@ -252,11 +269,11 @@
       <div id="dialogue-box" onclick="triggerRandomInteraction()" role="button" tabindex="0"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerRandomInteraction();}"
            class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99]">
-        <!-- 左上角說話者標籤（放大圓形 Q 版頭像 + 角色名稱） -->
+        <!-- 左上角說話者標籤（放大圓形 Q 版頭像 + 角色名稱，藍圈置中） -->
         <div class="mb-2.5">
           <div id="dialogue-badge" class="inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
-            <span class="w-11 h-11 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
-              <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-cover scale-125" />
+            <span class="head-crop-frame w-11 h-11 ring-2 ring-white shadow-sm shrink-0">
+              <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="head-crop-img" />
             </span>
             <span id="dialogue-speaker-name">幽幽 &amp; 珍奶龍</span>
           </div>
@@ -389,25 +406,85 @@
     };
 
     /* =========================================================================
-       狀態變數與打字機效果
+       Q 版頭像自動去白邊並置中裁切（解決原圖偏左/偏右白邊偏移問題）
        ========================================================================= */
-    let typewriterTimer = null;
-    let lastDialogueIndex = { yuyu: -1, boba: -1 };
-    let lastSpeaker = null;
+    function trimWhiteSpaceAndCenter(imgEl, fallbackUri) {
+      if (!imgEl) return;
+      const applyFallback = () => {
+        imgEl.onload = null;
+        imgEl.onerror = null;
+        imgEl.src = fallbackUri;
+      };
 
-    function typeText(element, text) {
-      if (!element) return;
-      if (typewriterTimer) clearInterval(typewriterTimer);
-      element.textContent = "";
-      let i = 0;
-      typewriterTimer = setInterval(() => {
-        element.textContent += text.charAt(i);
-        i++;
-        if (i >= text.length) {
-          clearInterval(typewriterTimer);
-          typewriterTimer = null;
+      const processCanvas = () => {
+        try {
+          const w = imgEl.naturalWidth;
+          const h = imgEl.naturalHeight;
+          if (!w || !h) return;
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) return;
+
+          ctx.drawImage(imgEl, 0, 0);
+          const imageData = ctx.getImageData(0, 0, w, h);
+          const data = imageData.data;
+
+          let minX = w, minY = h, maxX = -1, maxY = -1;
+          // 偵測非透明且非純白（R<246 或 G<246 或 B<246）的角色像素邊界
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const idx = (y * w + x) * 4;
+              const r = data[idx];
+              const g = data[idx + 1];
+              const b = data[idx + 2];
+              const a = data[idx + 3];
+              const isVisible = a > 20 && !(r > 246 && g > 246 && b > 246);
+              if (isVisible) {
+                if (x < minX) minX = x;
+                if (y < minY) minY = y;
+                if (x > maxX) maxX = x;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+
+          if (maxX > minX && maxY > minY) {
+            const padX = Math.round((maxX - minX) * 0.06);
+            const padY = Math.round((maxY - minY) * 0.06);
+            const sx = Math.max(0, minX - padX);
+            const sy = Math.max(0, minY - padY);
+            const sw = Math.min(w - sx, (maxX - minX) + padX * 2);
+            const sh = Math.min(h - sy, (maxY - minY) + padY * 2);
+
+            const side = Math.max(sw, sh);
+            const outCanvas = document.createElement("canvas");
+            outCanvas.width = side;
+            outCanvas.height = side;
+            const outCtx = outCanvas.getContext("2d");
+            if (!outCtx) return;
+
+            // 將裁切後角色置中繪製於正方形畫布中心
+            const dx = Math.floor((side - sw) / 2);
+            const dy = Math.floor((side - sh) / 2);
+            outCtx.drawImage(imgEl, sx, sy, sw, sh, dx, dy, sw, sh);
+
+            const trimmedUrl = outCanvas.toDataURL("image/png");
+            imgEl.onload = null;
+            imgEl.src = trimmedUrl;
+          }
+        } catch (err) {
+          // 若因跨來源安全限制無法讀取像素，維持原始置中顯示不中斷
         }
-      }, 32);
+      };
+
+      imgEl.onerror = applyFallback;
+      imgEl.onload = processCanvas;
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        processCanvas();
+      }
     }
 
     // 觸發指定角色說話（'yuyu' 或 'boba'）
@@ -461,18 +538,15 @@
 
       if (badge) {
         if (charKey === "yuyu") {
-          badge.className = "inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm";
+          badge.className = "inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm";
         } else {
-          badge.className = "inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-amber-100/95 text-[#92400e] border border-amber-300/80 shadow-sm";
+          badge.className = "inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-amber-100/95 text-[#92400e] border border-amber-300/80 shadow-sm";
         }
       }
 
       if (headImg) {
-        headImg.onerror = function () {
-          headImg.onerror = null;
-          headImg.src = FALLBACK_SVG[charKey];
-        };
         headImg.src = charData.headImg;
+        trimWhiteSpaceAndCenter(headImg, FALLBACK_SVG[charKey]);
       }
 
       if (speakerName) speakerName.textContent = charData.name;
@@ -664,8 +738,12 @@
       setHref("boba-ig", SITE_CONFIG.boba.ig);
       setHref("boba-x", SITE_CONFIG.boba.x);
 
-      // 4. 對話框預設頭像備援
-      setImgWithFallback("dialogue-head-img", SITE_CONFIG.yuyu.headImg, FALLBACK_SVG.yuyu);
+      // 4. 對話框預設頭像與置中裁切
+      const initHeadImg = document.getElementById("dialogue-head-img");
+      if (initHeadImg) {
+        initHeadImg.src = SITE_CONFIG.yuyu.headImg;
+        trimWhiteSpaceAndCenter(initHeadImg, FALLBACK_SVG.yuyu);
+      }
 
       // 5. 賣貨便連結
       setHref("shop-link", SITE_CONFIG.shared.sellhit);
