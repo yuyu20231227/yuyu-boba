@@ -19,27 +19,12 @@
           },
           animation: {
             'blob': 'blob 8s infinite alternate',
-            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
-            'float': 'float 3s ease-in-out infinite',
-            'bounce-slow': 'bounceSlow 2.6s ease-in-out infinite'
           },
           keyframes: {
             blob: {
               '0%': { transform: 'translate(0px, 0px) scale(1)' },
               '50%': { transform: 'translate(18px, -22px) scale(1.07)' },
               '100%': { transform: 'translate(-14px, 14px) scale(0.95)' },
-            },
-            pop: {
-              '0%': { opacity: '0', transform: 'scale(0.96) translateY(5px)' },
-              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
-            },
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-4px)' },
-            },
-            bounceSlow: {
-              '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
-              '50%': { transform: 'translateY(-5px) rotate(1.5deg)' },
             }
           }
         }
@@ -97,6 +82,19 @@
       transform: rotate(-45deg);
       border-top-right-radius: 4px;
     }
+    /* 說話中立繪發光放大效果 */
+    .sprite-active-yuyu {
+      transform: scale(1.08) translateY(-4px);
+      filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.5));
+    }
+    .sprite-active-boba {
+      transform: scale(1.08) translateY(-4px);
+      filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.55));
+    }
+    .sprite-inactive {
+      opacity: 0.75;
+      transform: scale(0.96);
+    }
   </style>
 </head>
 <body class="min-h-screen relative overflow-x-hidden text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
@@ -108,20 +106,38 @@
     <div class="absolute -bottom-28 left-1/4 w-96 h-96 rounded-full bg-[#6366f1]/20 blur-3xl animate-blob" style="animation-delay: 4s;"></div>
   </div>
 
-  <!-- 主容器：手機優先垂直單欄排版 (最大寬度 480px) -->
-  <main class="max-w-[480px] mx-auto px-4 pt-7 pb-12 sm:pt-10 space-y-4">
+  <!-- 主容器：手機優先垂直單欄排版 (最大寬度 440px) -->
+  <main class="max-w-[440px] mx-auto px-4 pt-6 pb-12 sm:pt-8 space-y-4">
 
     <!-- ==========================================
-         1. 雙人主視覺卡片（左側幽幽 / 右側珍奶龍）
+         1. 最上方：告示牌橫幅（點擊開啟共同粉專）
+         ========================================== -->
+    <section id="banner-section">
+      <a id="banner-link" href="https://www.facebook.com/profile.php?id=61591873587906" target="_blank" rel="noopener noreferrer"
+         class="block w-full rounded-[18px] overflow-hidden shadow-lg shadow-indigo-900/10 border border-white/85 relative group transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99]">
+        <div class="w-full aspect-[16/7] relative bg-gradient-to-r from-[#6366f1] via-[#7c3aed] to-[#d97706]">
+          <img id="banner-img" src="./banner.jpg" alt="幽幽 &amp; 珍奶龍 告示牌"
+               class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]" />
+          <!-- 預設漸層告示牌（當 banner.jpg 尚未上傳時顯示） -->
+          <div id="banner-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center bg-gradient-to-r from-[#6366f1] via-[#7c3aed] to-[#d97706]">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase opacity-85 mb-1">Welcome</span>
+            <span class="text-2xl sm:text-3xl font-black tracking-wider drop-shadow-sm">幽幽 &amp; 珍奶龍</span>
+            <span class="text-xs font-medium opacity-90 mt-1">點擊前往共同 Facebook 粉專 ↗</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- ==========================================
+         2. 雙角色大頭貼卡片（左側幽幽 / 右側珍奶龍）
          ========================================== -->
     <section class="grid grid-cols-2 gap-3 sm:gap-4">
-      <!-- 左側：幽幽（紫藍色系） -->
+      <!-- 左側：幽幽 -->
       <div onclick="triggerCharacterInteraction('yuyu')" role="button" tabindex="0"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('yuyu');}"
            class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-indigo-500/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#6366f1] to-[#7c3aed]"></div>
 
-        <!-- 96px 圓形大頭貼（標準滿版 object-cover 圓形裁切，無右下角徽章） -->
         <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#6366f1] via-[#7c3aed] to-sky-400 shadow-lg shadow-indigo-500/25 group-hover:scale-105 active:scale-95 transition-transform duration-300">
           <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
             <img id="yuyu-avatar-img" src="./yuyu-avatar.jpg" alt="幽幽大頭貼" class="w-full h-full object-cover object-center" />
@@ -134,13 +150,12 @@
         </p>
       </div>
 
-      <!-- 右側：珍奶龍（奶茶焦糖色系） -->
+      <!-- 右側：珍奶龍 -->
       <div onclick="triggerCharacterInteraction('boba')" role="button" tabindex="0"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('boba');}"
            class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-amber-700/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d97706] to-[#b45309]"></div>
 
-        <!-- 96px 圓形大頭貼（標準滿版 object-cover 圓形裁切，無右下角徽章） -->
         <div class="relative w-24 h-24 rounded-full p-1 mb-3 bg-gradient-to-tr from-[#b45309] via-[#d97706] to-[#fde68a] shadow-lg shadow-amber-800/20 group-hover:scale-105 active:scale-95 transition-transform duration-300">
           <div class="w-full h-full rounded-full bg-white/95 overflow-hidden ring-2 ring-white/80">
             <img id="boba-avatar-img" src="./boba-avatar.jpg" alt="珍奶龍大頭貼" class="w-full h-full object-cover object-center" />
@@ -155,75 +170,10 @@
     </section>
 
     <!-- ==========================================
-         2. 互動對話區（無語音、無「點我互動」、無「換一句」）
-         ========================================== -->
-    <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 relative">
-      <!-- 頂部紫藍漸層至奶茶色橫幅按鈕 -->
-      <button type="button" onclick="triggerRandomInteraction()"
-              class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#6366f1] via-[#7c3aed] to-[#d97706] hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
-        <span class="text-lg animate-float">💬</span>
-        <span>互動對話</span>
-      </button>
-
-      <!-- 中間左右站立角色 Q 版立繪（左：幽幽 / 右：珍奶龍） -->
-      <div class="pt-1">
-        <div class="grid grid-cols-2 gap-2 px-2 -mb-2 relative z-10 pointer-events-none">
-          <!-- 左側立繪：幽幽 -->
-          <div class="flex justify-center">
-            <div id="yuyu-chibi-wrap" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽"
-                 class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-              <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
-            </div>
-          </div>
-          <!-- 右側立繪：珍奶龍 -->
-          <div class="flex justify-center">
-            <div id="boba-chibi-wrap" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍"
-                 class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-              <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
-            </div>
-          </div>
-        </div>
-
-        <!-- 下方 RPG 風格說話視窗（點擊整塊視窗即可切換下一句隨機對話） -->
-        <div id="dialogue-box" onclick="triggerRandomInteraction()" role="button" tabindex="0"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerRandomInteraction();}"
-             class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99]">
-          <!-- 左上角說話者標籤（32px 圓形 Q 版頭像 + 粗體角色名稱） -->
-          <div class="mb-2.5">
-            <div id="dialogue-badge" class="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
-              <span class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
-                <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-contain p-0.5" />
-              </span>
-              <span id="dialogue-speaker-name">幽幽 &amp; 珍奶龍</span>
-            </div>
-          </div>
-
-          <!-- 打字機台詞區（頁面載入立即顯示歡迎台詞） -->
-          <p id="dialogue-text" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed tracking-wide min-h-[3rem]">
-            點擊上方按鈕、大頭貼、立繪或對話框，看看我們今天想說什麼吧！
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         3. 共同粉專橫幅按鈕
-         ========================================== -->
-    <section>
-      <a id="fb-page-link" href="https://www.facebook.com/profile.php?id=61591873587906" target="_blank" rel="noopener noreferrer"
-         class="glass-btn w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-3 font-bold text-slate-800 text-base shadow-sm group">
-        <span class="w-8 h-8 rounded-xl bg-[#1877F2]/15 text-[#1877F2] flex items-center justify-center group-hover:scale-110 transition-transform">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </span>
-        <span>共同粉專 (Facebook)</span>
-      </a>
-    </section>
-
-    <!-- ==========================================
-         4. 個人社群傳送門（左右並排 2 欄）
+         3. 雙人社群按鈕（左右兩欄）
          ========================================== -->
     <section class="grid grid-cols-2 gap-3 sm:gap-4">
-      <!-- 左欄：幽幽的社群（紫藍色調） -->
+      <!-- 左欄：幽幽的社群 -->
       <div class="space-y-2.5">
         <div class="text-center">
           <span class="inline-block text-[11px] font-bold text-indigo-700 bg-indigo-100/85 px-2.5 py-0.5 rounded-full border border-indigo-200/80">
@@ -250,7 +200,7 @@
         </a>
       </div>
 
-      <!-- 右欄：珍奶龍的社群（奶茶焦糖色調） -->
+      <!-- 右欄：珍奶龍的社群 -->
       <div class="space-y-2.5">
         <div class="text-center">
           <span class="inline-block text-[11px] font-bold text-[#92400e] bg-amber-100/95 px-2.5 py-0.5 rounded-full border border-amber-300/70">
@@ -279,7 +229,48 @@
     </section>
 
     <!-- ==========================================
-         5. 周邊賣場橫幅按鈕（賣貨便）
+         4. RPG 互動對話區（無頂部漸層條、無按鈕、無語音）
+         ========================================== -->
+    <section class="glass-card rounded-3xl p-4 sm:p-5 relative">
+      <!-- 左右站立角色立繪（左：幽幽 / 右：珍奶龍） -->
+      <div class="grid grid-cols-2 gap-2 px-2 -mb-2 relative z-10 pointer-events-none">
+        <div class="flex justify-center">
+          <div id="yuyu-chibi-wrap" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽"
+               class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
+            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+          </div>
+        </div>
+        <div class="flex justify-center">
+          <div id="boba-chibi-wrap" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍"
+               class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
+            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 下方 RPG 風格說話視窗（點擊即可切換隨機台詞） -->
+      <div id="dialogue-box" onclick="triggerRandomInteraction()" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerRandomInteraction();}"
+           class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99]">
+        <!-- 左上角說話者標籤（32px 圓形 Q 版頭像 + 角色名稱） -->
+        <div class="mb-2.5">
+          <div id="dialogue-badge" class="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
+            <span class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+              <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-contain p-0.5" />
+            </span>
+            <span id="dialogue-speaker-name">幽幽 &amp; 珍奶龍</span>
+          </div>
+        </div>
+
+        <!-- 打字機台詞區 -->
+        <p id="dialogue-text" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed tracking-wide min-h-[3rem]">
+          點點我們的大頭貼、立繪或這個對話框，看看我們今天想說什麼吧！
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. 賣貨便獨立橫向按鈕
          ========================================== -->
     <section>
       <a id="shop-link" href="https://reurl.cc/Ga2VLA" target="_blank" rel="noopener noreferrer"
@@ -293,7 +284,7 @@
     </section>
 
     <!-- ==========================================
-         6. 「接下來會去哪裡」活動預告卡片
+         6. 「接下來會去哪裡」活動場次卡片
          ========================================== -->
     <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-200/70 pb-3">
@@ -310,7 +301,7 @@
       <div id="events-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- 頁尾 -->
+    <!-- 頁尾版權列 -->
     <footer class="pt-2 text-center">
       <p class="text-xs font-medium text-slate-500/85">
         © 2026 幽幽 &amp; 珍奶龍 All Rights Reserved.
@@ -321,587 +312,369 @@
 
   <script>
     /* =========================================================================
-       【中文設定區 SITE_CONFIG】
-       所有圖片檔名、簡介、社群網址、互動台詞、Google 試算表網址與預設場次都在這裡，
-       直接在 GitHub 網頁版點選編輯（鉛筆圖示）修改後儲存即可更新網站！
+       【集中設定區 SITE_CONFIG】
+       所有圖片路徑、文字、社群網址、互動台詞、Google 試算表網址與預設場次都在這裡，
+       日後可直接在 GitHub 網頁版點選編輯修改！
        ========================================================================= */
     const SITE_CONFIG = {
-      // 1. 幽幽設定（左側角色，紫藍色系）
+      // 1. 最上方告示牌橫幅
+      banner: {
+        img: "./banner.jpg",
+        link: "https://www.facebook.com/profile.php?id=61591873587906"
+      },
+
+      // 2. 幽幽設定（左側，紫藍色系）
       yuyu: {
         name: "幽幽",
         bio: "小魚龍幽幽向你報到!!",
-        avatarImg: "./yuyu-avatar.jpg", // 上方圓形大頭貼（滿版裁切 object-cover）
-        headImg: "./yuyu-head.png",     // 對話框左上角 Q 版小頭像（自動去白邊置中）
-        bodyImg: "./yuyu-body.png",     // 互動區全身立繪（自動去白邊置中）
+        avatarImg: "./yuyu-avatar.jpg",
+        headImg: "./yuyu-head.png",
+        bodyImg: "./yuyu-body.png",
         fb: "https://www.facebook.com/profile.php?id=61581884656069",
         ig: "https://www.instagram.com/furryyuyu2025/",
-        twitter: "https://x.com/yuuuu_furry"
+        x: "https://x.com/yuuuu_furry",
+        dialogues: [
+          "小魚龍幽幽向你報到!! 今天也要開開心心的喔 ✨",
+          "再讓我睡一會～不要吵我 💤",
+          "場次遇到我歡迎來拍拍打招呼喔！",
+          "魚乾在哪裡...我聞到好吃的味道了 👀",
+          "謝謝你來看我們的網站～記得追蹤社群喔！"
+        ]
       },
 
-      // 2. 珍奶龍設定（右側角色，奶茶焦糖色系）
+      // 3. 珍奶龍設定（右側，奶茶焦糖色系）
       boba: {
         name: "珍奶龍",
         bio: "要來一杯珍珠奶茶嗎?",
-        avatarImg: "./boba-avatar.jpg", // 上方圓形大頭貼（滿版裁切 object-cover）
-        headImg: "./boba-head.png",     // 對話框左上角 Q 版小頭像（自動去白邊置中）
-        bodyImg: "./boba-body.png",     // 互動區全身立繪（自動去白邊置中）
+        avatarImg: "./boba-avatar.jpg",
+        headImg: "./boba-head.png",
+        bodyImg: "./boba-body.png",
         fb: "https://www.facebook.com/hung.hsueh.lai",
         ig: "https://www.instagram.com/fecccc9999/",
-        twitter: "https://x.com/dragonbubbletea"
+        x: "https://x.com/dragonbubbletea",
+        dialogues: [
+          "要來一杯微糖微冰的珍珠奶茶嗎？🧋",
+          "製造小珍珠中......((用力!!",
+          "呼嚕嚕嚕～呼嚕嚕嚕 zzz",
+          "今天也是元氣滿滿的一天！場次見啦 ✨",
+          "賣貨便有可愛的小周邊，歡迎逛逛喔！"
+        ]
       },
 
-      // 3. 共同連結
+      // 4. 賣貨便連結
       shared: {
-        fanpage: "https://www.facebook.com/profile.php?id=61591873587906",
         sellhit: "https://reurl.cc/Ga2VLA"
       },
 
-      // 4. Google 試算表連動設定（「接下來會去哪裡」自動同步）
+      // 5. Google 試算表 CSV 網址（支援自動將 /pubhtml 轉 /pub?output=csv）
       googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQkBHMffKXp6PezOWyGUL1o4idZ5h5KEinbqEM14ZwrFfls8Naz-GFFadjMzZEh1cfxaQYX-naX2a-A/pub?output=csv",
 
-      // 預設／備援場次（未填入 googleSheetCsvUrl 或網路離線時自動顯示）
-      fallbackEvents: [
+      // 6. 預設活動清單（離線或試算表讀取失敗時顯示）
+      defaultEvents: [
         { date: "2/19-2/21", title: "以茶會毛2027" },
         { date: "3/27-3/28", title: "粉絲回饋露營活動" }
-      ],
-
-      // 5. 互動說話視窗台詞清單（speaker 填 "yuyu" 代表幽幽、"boba" 代表珍奶龍）
-      dialogues: [
-        { speaker: "yuyu", name: "幽幽", text: "今天有記得好好吃飯、好好休息嗎？" },
-        { speaker: "yuyu", name: "幽幽", text: "喵喵喵 !!" },
-        { speaker: "yuyu", name: "幽幽", text: "給我好吃的 ! 不要罐罐 ! 要牛排 !" },
-        { speaker: "yuyu", name: "幽幽", text: "再讓我睡一會 ~ 不要吵我" },
-        { speaker: "boba", name: "珍奶龍", text: "喵喵喵 !!" },
-        { speaker: "boba", name: "珍奶龍", text: "製造小珍珠中......((用力 !!" },
-        { speaker: "boba", name: "珍奶龍", text: "給幽幽做美味的一餐......泡麵裡應該可以加小珍珠吧?" },
-        { speaker: "boba", name: "珍奶龍", text: "呼嚕嚕嚕 ~ 呼嚕嚕嚕  zzz" }
       ]
     };
-    /* ========================== 設定區結束 ========================== */
 
-
-    // 內建向量備援插畫（當本地或 GitHub 尚未放入對應圖檔時無縫顯示，絕不破圖）
-    const FALLBACK_SVGS = {
-      yuyuHead: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-          <g transform="translate(0, 6)">
-            <path d="M44 90 L32 30 L84 58 Z" fill="#a8d5e5" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M39 41 L68 58 L46 75 Z" fill="#1e293b"/>
-            <path d="M48 64 L64 60 L54 78 Z" fill="#ffffff"/>
-            <path d="M156 90 L168 30 L116 58 Z" fill="#a8d5e5" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M161 41 L132 58 L154 75 Z" fill="#1e293b"/>
-            <path d="M152 64 L136 60 L146 78 Z" fill="#ffffff"/>
-            <path d="M34 106 Q24 120 42 126 Q32 140 56 146 Q100 158 144 146 Q168 140 158 126 Q176 120 166 106 Q162 62 100 62 Q38 62 34 106 Z" fill="#9bcbe0" stroke="#1e293b" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M42 126 Q66 122 76 138 Q100 154 124 138 Q134 122 158 126 Q164 140 142 146 Q100 156 58 146 Q36 140 42 126 Z" fill="#ffffff"/>
-            <path d="M74 68 Q84 40 102 52 Q116 40 126 68 Q106 84 100 88 Q94 84 74 68 Z" fill="#232c3d" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-            <circle cx="75" cy="72" r="10.5" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
-            <circle cx="75" cy="91" r="9" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
-            <circle cx="125" cy="72" r="10.5" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
-            <circle cx="125" cy="91" r="9" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
-            <ellipse cx="72" cy="117" rx="13.5" ry="11.5" fill="#0e7490" stroke="#1e293b" stroke-width="4.5"/>
-            <circle cx="75" cy="115" r="5" fill="#ffffff"/>
-            <line x1="56" y1="107" x2="86" y2="107" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-            <ellipse cx="128" cy="117" rx="13.5" ry="11.5" fill="#0e7490" stroke="#1e293b" stroke-width="4.5"/>
-            <circle cx="131" cy="115" r="5" fill="#ffffff"/>
-            <line x1="114" y1="107" x2="144" y2="107" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-            <rect x="46" y="129" width="15" height="7" rx="3.5" fill="#fda4af" opacity="0.8"/>
-            <rect x="139" y="129" width="15" height="7" rx="3.5" fill="#fda4af" opacity="0.8"/>
-            <ellipse cx="100" cy="122" rx="11" ry="7" fill="#6488ea"/>
-            <path d="M93 132 Q100 149 107 132 Z" fill="#f472b6" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
-            <path d="M86 128 Q94 135 100 128 Q106 135 114 128" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
-          </g>
-        </svg>
-      `),
-      bobaHead: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-          <g transform="translate(0, 6)">
-            <path d="M44 90 L32 30 L84 58 Z" fill="#9c6b43" stroke="#291d18" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M42 46 L66 60 L48 76 Z" fill="#ffffff"/>
-            <path d="M156 90 L168 30 L116 58 Z" fill="#9c6b43" stroke="#291d18" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M158 46 L134 60 L152 76 Z" fill="#ffffff"/>
-            <path d="M34 106 Q24 120 42 126 Q32 140 56 146 Q100 158 144 146 Q168 140 158 126 Q176 120 166 106 Q162 62 100 62 Q38 62 34 106 Z" fill="#b68963" stroke="#291d18" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M42 126 Q66 122 76 138 Q100 154 124 138 Q134 122 158 126 Q164 140 142 146 Q100 156 58 146 Q36 140 42 126 Z" fill="#ffffff"/>
-            <circle cx="71" cy="76" r="13.5" fill="#231f20" stroke="#291d18" stroke-width="5"/>
-            <circle cx="129" cy="76" r="13.5" fill="#231f20" stroke="#291d18" stroke-width="5"/>
-            <path d="M72 64 Q86 40 104 52 Q118 42 128 66 Q110 82 100 85 Q88 82 72 64 Z" fill="#fef3c7" stroke="#291d18" stroke-width="4.5" stroke-linejoin="round"/>
-            <ellipse cx="72" cy="117" rx="13.5" ry="11.5" fill="#d97706" stroke="#291d18" stroke-width="4.5"/>
-            <circle cx="75" cy="115" r="5" fill="#ffffff"/>
-            <line x1="56" y1="107" x2="86" y2="107" stroke="#291d18" stroke-width="5" stroke-linecap="round"/>
-            <ellipse cx="128" cy="117" rx="13.5" ry="11.5" fill="#d97706" stroke="#291d18" stroke-width="4.5"/>
-            <circle cx="131" cy="115" r="5" fill="#ffffff"/>
-            <line x1="114" y1="107" x2="144" y2="107" stroke="#291d18" stroke-width="5" stroke-linecap="round"/>
-            <rect x="46" y="129" width="15" height="7" rx="3.5" fill="#fca5a5" opacity="0.8"/>
-            <rect x="139" y="129" width="15" height="7" rx="3.5" fill="#fca5a5" opacity="0.8"/>
-            <ellipse cx="100" cy="122" rx="11" ry="7" fill="#78350f"/>
-            <path d="M93 132 Q100 149 107 132 Z" fill="#fbbf24" stroke="#291d18" stroke-width="3.5" stroke-linejoin="round"/>
-            <path d="M86 128 Q94 135 100 128 Q106 135 114 128" fill="none" stroke="#291d18" stroke-width="4.5" stroke-linecap="round"/>
-          </g>
-        </svg>
-      `),
-      yuyuBody: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
-          <g transform="translate(8, 6)">
-            <path d="M148 140 Q188 112 196 142 Q184 156 172 156 Q192 168 182 186 Q156 190 142 164 Z" fill="#9bcbe0" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M168 134 Q182 132 188 142" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
-            <ellipse cx="104" cy="148" rx="36" ry="42" fill="#9bcbe0" stroke="#1e293b" stroke-width="5"/>
-            <ellipse cx="98" cy="152" rx="22" ry="30" fill="#ffffff"/>
-            <ellipse cx="64" cy="142" rx="16" ry="13" fill="#232c3d" stroke="#1e293b" stroke-width="5"/>
-            <circle cx="62" cy="143" r="6" fill="#f9a8d4"/>
-            <ellipse cx="144" cy="132" rx="16" ry="13" fill="#9bcbe0" stroke="#1e293b" stroke-width="5"/>
-            <circle cx="145" cy="132" r="6" fill="#f9a8d4"/>
-            <path d="M74 112 Q104 126 134 112 L124 134 Q104 140 84 134 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
-            <path d="M56 68 L48 24 L86 46 Z" fill="#a8d5e5" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M152 68 L160 24 L122 46 Z" fill="#a8d5e5" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
-            <ellipse cx="104" cy="82" rx="50" ry="38" fill="#9bcbe0" stroke="#1e293b" stroke-width="5"/>
-            <path d="M62 92 Q104 116 146 92 Q142 114 104 118 Q66 114 62 92 Z" fill="#ffffff"/>
-            <circle cx="84" cy="84" r="9" fill="#0e7490" stroke="#1e293b" stroke-width="4"/>
-            <circle cx="86" cy="82" r="3.5" fill="#ffffff"/>
-            <circle cx="124" cy="84" r="9" fill="#0e7490" stroke="#1e293b" stroke-width="4"/>
-            <circle cx="126" cy="82" r="3.5" fill="#ffffff"/>
-            <path d="M98 96 Q104 108 110 96 Z" fill="#f472b6" stroke="#1e293b" stroke-width="3"/>
-          </g>
-        </svg>
-      `),
-      bobaBody: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
-          <g transform="translate(8, 6)">
-            <path d="M64 138 Q26 112 34 152 Q46 172 72 164 Z" fill="#b68963" stroke="#291d18" stroke-width="5" stroke-linejoin="round"/>
-            <circle cx="44" cy="134" r="7" fill="#231f20"/>
-            <circle cx="54" cy="150" r="8" fill="#231f20"/>
-            <ellipse cx="108" cy="148" rx="36" ry="40" fill="#b68963" stroke="#291d18" stroke-width="5"/>
-            <ellipse cx="114" cy="154" rx="22" ry="26" fill="#ffffff"/>
-            <ellipse cx="152" cy="128" rx="17" ry="14" fill="#ffffff" stroke="#291d18" stroke-width="5"/>
-            <circle cx="153" cy="129" r="6" fill="#fbbf24"/>
-            <ellipse cx="96" cy="154" rx="15" ry="14" fill="#b68963" stroke="#291d18" stroke-width="5"/>
-            <path d="M78 112 Q108 126 138 112 L128 134 Q108 140 88 134 Z" fill="#f4978e" stroke="#291d18" stroke-width="4.5" stroke-linejoin="round"/>
-            <path d="M60 68 L52 24 L90 46 Z" fill="#9c6b43" stroke="#291d18" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M156 68 L164 24 L126 46 Z" fill="#9c6b43" stroke="#291d18" stroke-width="5" stroke-linejoin="round"/>
-            <ellipse cx="108" cy="82" rx="50" ry="38" fill="#b68963" stroke="#291d18" stroke-width="5"/>
-            <path d="M66 92 Q108 116 150 92 Q146 114 108 118 Q70 114 66 92 Z" fill="#ffffff"/>
-            <circle cx="84" cy="56" r="10" fill="#231f20" stroke="#291d18" stroke-width="4"/>
-            <circle cx="132" cy="56" r="10" fill="#231f20" stroke="#291d18" stroke-width="4"/>
-            <path d="M88 54 Q108 38 128 54 Q112 68 108 68 Q102 68 88 54 Z" fill="#fef3c7" stroke="#291d18" stroke-width="4"/>
-            <circle cx="90" cy="84" r="9" fill="#d97706" stroke="#291d18" stroke-width="4"/>
-            <circle cx="92" cy="82" r="3.5" fill="#ffffff"/>
-            <circle cx="128" cy="84" r="9" fill="#d97706" stroke="#291d18" stroke-width="4"/>
-            <circle cx="130" cy="82" r="3.5" fill="#ffffff"/>
-            <path d="M103 96 Q109 108 115 96 Z" fill="#fbbf24" stroke="#291d18" stroke-width="3"/>
-          </g>
-        </svg>
-      `)
-    };
-
-    // 暫存已裁切好的對話框小頭像 DataURL，避免每次切換對話重複運算
-    const resolvedHeads = {
-      yuyu: FALLBACK_SVGS.yuyuHead,
-      boba: FALLBACK_SVGS.bobaHead
-    };
-
-    let lastDialogueIndex = -1;
-    let typingTimer = null;
-
-    // 載入「上方大頭貼 (avatar)」：標準滿版裁切，不做去白邊，載入失敗則顯示備援向量圖
-    function loadAvatarImage(imgEl, src, fallbackSvg) {
-      if (!imgEl) return;
-      if (!src) {
-        imgEl.src = fallbackSvg;
-        return;
-      }
-      imgEl.onerror = function () {
-        imgEl.onerror = null;
-        imgEl.src = fallbackSvg;
-      };
-      imgEl.src = src;
+    /* =========================================================================
+       精簡 SVG 備援圖（避免圖片尚未上傳時破圖）
+       ========================================================================= */
+    function makeSvgDataUri(svgStr) {
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
     }
 
-    // 載入「Q 版頭像 (head) 與全身立繪 (body)」：自動偵測並裁切多餘透明/白色邊界並置中
-    function loadTrimmedImage(src, fallbackSvg, onReady) {
-      if (!src) {
-        onReady(fallbackSvg);
-        return;
-      }
-      const loader = new Image();
-      loader.onload = function () {
-        try {
-          const trimmed = trimWhitespaceSafely(loader);
-          onReady(trimmed || src);
-        } catch (e) {
-          onReady(src);
+    const FALLBACK_SVG = {
+      yuyu: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#e0e7ff"/><circle cx="60" cy="64" r="34" fill="#93c5fd"/><polygon points="30,42 40,20 52,38" fill="#6366f1"/><polygon points="90,42 80,20 68,38" fill="#6366f1"/><circle cx="48" cy="62" r="5" fill="#1e1b4b"/><circle cx="72" cy="62" r="5" fill="#1e1b4b"/><path d="M54 74 Q60 80 66 74" stroke="#1e1b4b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`),
+      boba: makeSvgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#fef3c7"/><circle cx="60" cy="64" r="34" fill="#d97706"/><polygon points="30,42 40,20 52,38" fill="#92400e"/><polygon points="90,42 80,20 68,38" fill="#92400e"/><circle cx="48" cy="62" r="5" fill="#451a03"/><circle cx="72" cy="62" r="5" fill="#451a03"/><path d="M54 74 Q60 80 66 74" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`)
+    };
+
+    /* =========================================================================
+       狀態變數與打字機效果
+       ========================================================================= */
+    let typewriterTimer = null;
+    let lastDialogueIndex = { yuyu: -1, boba: -1 };
+    let lastSpeaker = null;
+
+    function typeText(element, text) {
+      if (!element) return;
+      if (typewriterTimer) clearInterval(typewriterTimer);
+      element.textContent = "";
+      let i = 0;
+      typewriterTimer = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
         }
-      };
-      loader.onerror = function () {
-        onReady(fallbackSvg);
-      };
-      loader.src = src;
+      }, 32);
     }
 
-    // Canvas 自動裁切四周透明或純白像素並等比置中
-    function trimWhitespaceSafely(img) {
-      const w = img.naturalWidth || img.width;
-      const h = img.naturalHeight || img.height;
-      if (!w || !h) return null;
+    // 觸發指定角色說話（'yuyu' 或 'boba'）
+    function triggerCharacterInteraction(charKey) {
+      const charData = SITE_CONFIG[charKey];
+      if (!charData) return;
 
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return null;
-      ctx.drawImage(img, 0, 0);
+      lastSpeaker = charKey;
 
-      const data = ctx.getImageData(0, 0, w, h).data;
-      let minX = w, minY = h, maxX = 0, maxY = 0;
-      let hasContent = false;
+      // 隨機挑選不與上次重複的台詞
+      const list = charData.dialogues || [];
+      if (list.length === 0) return;
+      let idx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && idx === lastDialogueIndex[charKey]) {
+        idx = (idx + 1) % list.length;
+      }
+      lastDialogueIndex[charKey] = idx;
 
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4;
-          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
-          const isTransparent = a < 20;
-          const isWhite = r > 248 && g > 248 && b > 248;
-          if (!isTransparent && !isWhite) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-            hasContent = true;
+      // 更新立繪發光放大狀態
+      const yuyuWrap = document.getElementById("yuyu-chibi-wrap");
+      const bobaWrap = document.getElementById("boba-chibi-wrap");
+      if (yuyuWrap && bobaWrap) {
+        if (charKey === "yuyu") {
+          yuyuWrap.classList.add("sprite-active-yuyu");
+          yuyuWrap.classList.remove("sprite-inactive");
+          bobaWrap.classList.remove("sprite-active-boba");
+          bobaWrap.classList.add("sprite-inactive");
+        } else {
+          bobaWrap.classList.add("sprite-active-boba");
+          bobaWrap.classList.remove("sprite-inactive");
+          yuyuWrap.classList.remove("sprite-active-yuyu");
+          yuyuWrap.classList.add("sprite-inactive");
+        }
+      }
+
+      // 更新對話框邊框與頂部尖角方向
+      const box = document.getElementById("dialogue-box");
+      const badge = document.getElementById("dialogue-badge");
+      const headImg = document.getElementById("dialogue-head-img");
+      const speakerName = document.getElementById("dialogue-speaker-name");
+      const textEl = document.getElementById("dialogue-text");
+
+      if (box) {
+        box.classList.remove("speech-pointer-left", "speech-pointer-right", "border-indigo-200/80", "border-violet-400/75", "border-amber-500/75");
+        if (charKey === "yuyu") {
+          box.classList.add("speech-pointer-left", "border-violet-400/75");
+        } else {
+          box.classList.add("speech-pointer-right", "border-amber-500/75");
+        }
+      }
+
+      if (badge) {
+        if (charKey === "yuyu") {
+          badge.className = "inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm";
+        } else {
+          badge.className = "inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-amber-100/95 text-[#92400e] border border-amber-300/80 shadow-sm";
+        }
+      }
+
+      if (headImg) {
+        headImg.onerror = function () {
+          headImg.onerror = null;
+          headImg.src = FALLBACK_SVG[charKey];
+        };
+        headImg.src = charData.headImg;
+      }
+
+      if (speakerName) speakerName.textContent = charData.name;
+      typeText(textEl, list[idx]);
+    }
+
+    // 點擊對話框時隨機輪流切換角色說話
+    function triggerRandomInteraction() {
+      const nextChar = lastSpeaker === "yuyu" ? "boba" : (lastSpeaker === "boba" ? "yuyu" : (Math.random() < 0.5 ? "yuyu" : "boba"));
+      triggerCharacterInteraction(nextChar);
+    }
+
+    /* =========================================================================
+       Google 試算表 CSV 解析與活動渲染
+       ========================================================================= */
+    function normalizeCsvUrl(url) {
+      if (!url) return "";
+      const trimmed = url.trim();
+      if (trimmed.includes("/pubhtml")) {
+        return trimmed.replace(/\/pubhtml.*$/, "/pub?output=csv");
+      }
+      return trimmed;
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
           }
+        } else if (ch === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
         }
       }
-
-      if (!hasContent) return null;
-
-      const pad = 12;
-      minX = Math.max(0, minX - pad);
-      minY = Math.max(0, minY - pad);
-      maxX = Math.min(w - 1, maxX + pad);
-      maxY = Math.min(h - 1, maxY + pad);
-
-      const cropW = maxX - minX + 1;
-      const cropH = maxY - minY + 1;
-      const boxSize = Math.max(cropW, cropH);
-
-      const out = document.createElement('canvas');
-      out.width = Math.min(boxSize, 480);
-      out.height = Math.min(boxSize, 480);
-      const scale = out.width / boxSize;
-      const outCtx = out.getContext('2d');
-      if (!outCtx) return null;
-
-      const offsetX = ((boxSize - cropW) / 2) * scale;
-      const offsetY = ((boxSize - cropH) / 2) * scale;
-      outCtx.drawImage(canvas, minX, minY, cropW, cropH, offsetX, offsetY, cropW * scale, cropH * scale);
-
-      return out.toDataURL('image/png');
+      result.push(current.trim());
+      return result;
     }
 
-    // 防 XSS 文字跳脫
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    // 將 /pubhtml 或一般 Google 試算表發布連結正規化為 CSV 匯出網址
-    function normalizeGoogleSheetCsvUrl(rawUrl) {
-      let url = (rawUrl || '').trim();
-      if (!url) return '';
-      if (url.includes('/pubhtml')) {
-        url = url.replace('/pubhtml', '/pub');
-        url += (url.includes('?') ? '&' : '?') + 'output=csv';
-      } else if (url.endsWith('/pub') && !url.includes('output=csv')) {
-        url += (url.includes('?') ? '&' : '?') + 'output=csv';
-      }
-      return url;
-    }
-
-    // 渲染場次清單（日期膠囊＋活動名稱）
-    function renderEventsList(events, isFromGoogleSheet = false) {
-      const listEl = document.getElementById('events-list');
-      const syncBadge = document.getElementById('events-sync-badge');
-      if (!listEl) return;
-
-      if (isFromGoogleSheet && syncBadge) {
-        syncBadge.classList.remove('hidden');
-      }
+    function renderEvents(events) {
+      const container = document.getElementById("events-list");
+      if (!container) return;
+      container.innerHTML = "";
 
       if (!events || events.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-6 text-sm text-slate-400 bg-white/45 rounded-2xl border border-dashed border-slate-300">
-            目前還沒有排定新場次，敬請期待！✨
-          </div>
-        `;
+        container.innerHTML = '<p class="text-sm text-slate-500 text-center py-2">目前暫無預定活動，敬請期待！</p>';
         return;
       }
 
-      listEl.innerHTML = events.map((ev, idx) => {
+      events.forEach((ev, idx) => {
         const isEven = idx % 2 === 0;
         const badgeStyle = isEven
-          ? 'bg-indigo-100/90 text-indigo-800 border-indigo-200'
-          : 'bg-amber-100/95 text-[#92400e] border-amber-300/70';
-        return `
-          <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/75 border border-white/90 shadow-sm hover:bg-white/95 transition">
-            <span class="shrink-0 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold border ${badgeStyle}">
-              ${escapeHtml(ev.date)}
-            </span>
-            <span class="font-bold text-sm sm:text-base text-slate-800 leading-snug">
-              ${escapeHtml(ev.title)}
-            </span>
-          </div>
-        `;
-      }).join('');
+          ? "bg-indigo-100/90 text-indigo-800 border-indigo-200/80"
+          : "bg-amber-100/95 text-[#92400e] border-amber-300/70";
+
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-3 p-3 rounded-2xl bg-white/80 border border-white/90 shadow-sm";
+
+        const dateBadge = document.createElement("span");
+        dateBadge.className = `shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full border ${badgeStyle}`;
+        dateBadge.textContent = ev.date || "近期";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "text-sm sm:text-base font-bold text-slate-800 leading-snug";
+        titleEl.textContent = ev.title || "";
+
+        row.appendChild(dateBadge);
+        row.appendChild(titleEl);
+        container.appendChild(row);
+      });
     }
 
-    // 解析 Google 試算表匯出的 CSV 格式（自動忽略第 1 列標題，支援 2 欄或含時間戳記的 3 欄）
-    function parseGoogleFormCsv(csvText) {
-      const lines = csvText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(line => line.trim() !== '');
-      if (lines.length <= 1) return [];
+    async function loadEventsFromSheet() {
+      // 先渲染預設活動確保畫面不空白
+      renderEvents(SITE_CONFIG.defaultEvents);
 
-      const parsedEvents = [];
-      for (let i = 1; i < lines.length; i++) {
-        const row = [];
-        let current = '';
-        let inQuotes = false;
-
-        for (let c = 0; c < lines[i].length; c++) {
-          const char = lines[i][c];
-          if (char === '"') {
-            if (inQuotes && lines[i][c + 1] === '"') {
-              current += '"';
-              c++;
-            } else {
-              inQuotes = !inQuotes;
-            }
-          } else if (char === ',' && !inQuotes) {
-            row.push(current.trim());
-            current = '';
-          } else {
-            current += char;
-          }
-        }
-        row.push(current.trim());
-
-        let dateVal = '';
-        let titleVal = '';
-        if (row.length >= 3) {
-          dateVal = row[1];
-          titleVal = row[2];
-        } else if (row.length === 2) {
-          dateVal = row[0];
-          titleVal = row[1];
-        }
-
-        if (dateVal || titleVal) {
-          parsedEvents.push({
-            date: dateVal || '近期',
-            title: titleVal || '神秘活動'
-          });
-        }
-      }
-      return parsedEvents;
-    }
-
-    // 從 Google 試算表 CSV 網址載入最新場次，失敗或未填網址時退回 fallbackEvents
-    async function loadEventsFromGoogleSheet() {
-      const csvUrl = normalizeGoogleSheetCsvUrl(SITE_CONFIG.googleSheetCsvUrl);
-      if (!csvUrl) {
-        renderEventsList(SITE_CONFIG.fallbackEvents, false);
-        return;
-      }
-
-      const listEl = document.getElementById('events-list');
-      if (listEl) {
-        listEl.innerHTML = `
-          <div class="flex items-center justify-center gap-2 py-6 text-sm font-bold text-slate-500">
-            <span class="w-4 h-4 rounded-full border-2 border-indigo-400 border-t-transparent animate-spin"></span>
-            <span>正在同步最新活動場次...</span>
-          </div>
-        `;
-      }
+      const csvUrl = normalizeCsvUrl(SITE_CONFIG.googleSheetCsvUrl);
+      if (!csvUrl) return;
 
       try {
-        const separator = csvUrl.includes('?') ? '&' : '?';
-        const response = await fetch(`${csvUrl}${separator}t=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-
+        const response = await fetch(csvUrl, { cache: "no-store" });
+        if (!response.ok) throw new Error("Network response was not ok");
         const csvText = await response.text();
-        const events = parseGoogleFormCsv(csvText);
+        const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length <= 1) return;
 
-        if (events.length > 0) {
-          renderEventsList(events, true);
-        } else {
-          renderEventsList(SITE_CONFIG.fallbackEvents, false);
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          // 相容「日期, 活動名稱」或 Google 表單「時間戳記, 日期, 活動名稱」格式
+          let dateStr = "";
+          let titleStr = "";
+          if (cols.length >= 3 && /\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(cols[0])) {
+            dateStr = cols[1];
+            titleStr = cols[2];
+          } else if (cols.length >= 2) {
+            dateStr = cols[0];
+            titleStr = cols[1];
+          } else if (cols.length === 1 && cols[0]) {
+            dateStr = "近期";
+            titleStr = cols[0];
+          }
+          if (titleStr) {
+            parsed.push({ date: dateStr || "近期", title: titleStr });
+          }
+        }
+
+        if (parsed.length > 0) {
+          renderEvents(parsed);
+          const syncBadge = document.getElementById("events-sync-badge");
+          if (syncBadge) syncBadge.classList.remove("hidden");
         }
       } catch (err) {
-        renderEventsList(SITE_CONFIG.fallbackEvents, false);
+        // 離線或讀取失敗時維持預設活動，不報錯干擾使用者
       }
     }
 
-    // 安全設定 DOM 文字與連結的輔助函式
-    function setText(id, value) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = value;
-    }
-    function setHref(id, value) {
-      const el = document.getElementById(id);
-      if (el) el.href = value;
+    /* =========================================================================
+       初始化頁面元素與圖片備援
+       ========================================================================= */
+    function setImgWithFallback(id, src, fallbackUri) {
+      const img = document.getElementById(id);
+      if (!img) return;
+      img.onerror = function () {
+        img.onerror = null;
+        img.src = fallbackUri;
+      };
+      img.src = src;
     }
 
-    // 初始化網頁所有文字、連結與三組獨立圖片
+    function setHref(id, url) {
+      const el = document.getElementById(id);
+      if (el && url) el.href = url;
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el && text) el.textContent = text;
+    }
+
     function initPage() {
-      // 1. 幽幽（左側）
-      setText('yuyu-name', SITE_CONFIG.yuyu.name);
-      setText('yuyu-bio', SITE_CONFIG.yuyu.bio);
-      setHref('yuyu-fb', SITE_CONFIG.yuyu.fb);
-      setHref('yuyu-ig', SITE_CONFIG.yuyu.ig);
-      setHref('yuyu-x', SITE_CONFIG.yuyu.twitter);
-
-      loadAvatarImage(document.getElementById('yuyu-avatar-img'), SITE_CONFIG.yuyu.avatarImg, FALLBACK_SVGS.yuyuHead);
-      loadTrimmedImage(SITE_CONFIG.yuyu.headImg, FALLBACK_SVGS.yuyuHead, (url) => {
-        resolvedHeads.yuyu = url;
-        const headImg = document.getElementById('dialogue-head-img');
-        if (headImg && lastDialogueIndex === -1) {
-          headImg.src = url;
-        }
-      });
-      loadTrimmedImage(SITE_CONFIG.yuyu.bodyImg, FALLBACK_SVGS.yuyuBody, (url) => {
-        const bodyImg = document.getElementById('yuyu-body-img');
-        if (bodyImg) bodyImg.src = url;
-      });
-
-      // 2. 珍奶龍（右側）
-      setText('boba-name', SITE_CONFIG.boba.name);
-      setText('boba-bio', SITE_CONFIG.boba.bio);
-      setHref('boba-fb', SITE_CONFIG.boba.fb);
-      setHref('boba-ig', SITE_CONFIG.boba.ig);
-      setHref('boba-x', SITE_CONFIG.boba.twitter);
-
-      loadAvatarImage(document.getElementById('boba-avatar-img'), SITE_CONFIG.boba.avatarImg, FALLBACK_SVGS.bobaHead);
-      loadTrimmedImage(SITE_CONFIG.boba.headImg, FALLBACK_SVGS.bobaHead, (url) => {
-        resolvedHeads.boba = url;
-      });
-      loadTrimmedImage(SITE_CONFIG.boba.bodyImg, FALLBACK_SVGS.bobaBody, (url) => {
-        const bodyImg = document.getElementById('boba-body-img');
-        if (bodyImg) bodyImg.src = url;
-      });
-
-      // 3. 共同連結
-      setHref('fb-page-link', SITE_CONFIG.shared.fanpage);
-      setHref('shop-link', SITE_CONFIG.shared.sellhit);
-
-      // 4. 對話框頭像錯誤備援
-      const dialogueHeadImg = document.getElementById('dialogue-head-img');
-      if (dialogueHeadImg) {
-        dialogueHeadImg.onerror = function () {
-          dialogueHeadImg.onerror = null;
-          dialogueHeadImg.src = FALLBACK_SVGS.yuyuHead;
+      // 1. 最上方告示牌橫幅
+      const bannerLink = document.getElementById("banner-link");
+      const bannerImg = document.getElementById("banner-img");
+      const bannerFallback = document.getElementById("banner-fallback");
+      if (bannerLink && SITE_CONFIG.banner.link) {
+        bannerLink.href = SITE_CONFIG.banner.link;
+      }
+      if (bannerImg && bannerFallback) {
+        const showFallback = () => {
+          bannerImg.classList.add("hidden");
+          bannerFallback.classList.remove("hidden");
         };
+        if (!SITE_CONFIG.banner.img) {
+          showFallback();
+        } else {
+          bannerImg.onerror = function () {
+            bannerImg.onerror = null;
+            showFallback();
+          };
+          bannerImg.src = SITE_CONFIG.banner.img;
+        }
       }
 
-      // 5. 載入近期場次
-      loadEventsFromGoogleSheet();
+      // 2. 幽幽設定
+      setText("yuyu-name", SITE_CONFIG.yuyu.name);
+      setText("yuyu-bio", SITE_CONFIG.yuyu.bio);
+      setImgWithFallback("yuyu-avatar-img", SITE_CONFIG.yuyu.avatarImg, FALLBACK_SVG.yuyu);
+      setImgWithFallback("yuyu-body-img", SITE_CONFIG.yuyu.bodyImg, FALLBACK_SVG.yuyu);
+      setHref("yuyu-fb", SITE_CONFIG.yuyu.fb);
+      setHref("yuyu-ig", SITE_CONFIG.yuyu.ig);
+      setHref("yuyu-x", SITE_CONFIG.yuyu.x);
+
+      // 3. 珍奶龍設定
+      setText("boba-name", SITE_CONFIG.boba.name);
+      setText("boba-bio", SITE_CONFIG.boba.bio);
+      setImgWithFallback("boba-avatar-img", SITE_CONFIG.boba.avatarImg, FALLBACK_SVG.boba);
+      setImgWithFallback("boba-body-img", SITE_CONFIG.boba.bodyImg, FALLBACK_SVG.boba);
+      setHref("boba-fb", SITE_CONFIG.boba.fb);
+      setHref("boba-ig", SITE_CONFIG.boba.ig);
+      setHref("boba-x", SITE_CONFIG.boba.x);
+
+      // 4. 對話框預設頭像備援
+      setImgWithFallback("dialogue-head-img", SITE_CONFIG.yuyu.headImg, FALLBACK_SVG.yuyu);
+
+      // 5. 賣貨便連結
+      setHref("shop-link", SITE_CONFIG.shared.sellhit);
+
+      // 6. 載入 Google 試算表活動
+      loadEventsFromSheet();
     }
 
-    // 隨機抽取一句對話（保證不與上一句重複）
-    function triggerRandomInteraction() {
-      const list = SITE_CONFIG.dialogues;
-      if (!list || list.length === 0) return;
-
-      let nextIndex = 0;
-      if (list.length > 1) {
-        do {
-          nextIndex = Math.floor(Math.random() * list.length);
-        } while (nextIndex === lastDialogueIndex);
-      }
-      lastDialogueIndex = nextIndex;
-      renderDialogue(list[nextIndex]);
-    }
-
-    // 指定讓幽幽或珍奶龍說話
-    function triggerCharacterInteraction(speakerKey) {
-      const candidates = SITE_CONFIG.dialogues
-        .map((item, idx) => ({ item, idx }))
-        .filter(entry => entry.item.speaker === speakerKey);
-
-      if (candidates.length === 0) {
-        triggerRandomInteraction();
-        return;
-      }
-
-      let chosen = candidates[0];
-      if (candidates.length > 1) {
-        const filtered = candidates.filter(c => c.idx !== lastDialogueIndex);
-        chosen = filtered[Math.floor(Math.random() * filtered.length)];
-      }
-      lastDialogueIndex = chosen.idx;
-      renderDialogue(chosen.item);
-    }
-
-    // 更新 RPG 說話視窗：32px 圓形 Q 版頭像＋名字、動態尖角與立繪高光
-    function renderDialogue(item) {
-      const box = document.getElementById('dialogue-box');
-      const badge = document.getElementById('dialogue-badge');
-      const headImg = document.getElementById('dialogue-head-img');
-      const speakerName = document.getElementById('dialogue-speaker-name');
-      const textEl = document.getElementById('dialogue-text');
-      const yuyuWrap = document.getElementById('yuyu-chibi-wrap');
-      const bobaWrap = document.getElementById('boba-chibi-wrap');
-
-      if (!box || !badge || !headImg || !speakerName || !textEl) return;
-
-      box.classList.remove('animate-pop');
-      void box.offsetWidth;
-
-      speakerName.textContent = item.name;
-
-      if (item.speaker === 'yuyu') {
-        headImg.src = resolvedHeads.yuyu || FALLBACK_SVGS.yuyuHead;
-        headImg.alt = `${item.name}頭像`;
-        badge.className = 'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm';
-        box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-[#7c3aed]/65 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99] speech-pointer-left animate-pop';
-
-        if (yuyuWrap) {
-          yuyuWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(124,58,237,0.5)]');
-          yuyuWrap.classList.remove('opacity-60', 'scale-95');
-        }
-        if (bobaWrap) {
-          bobaWrap.classList.add('opacity-60', 'scale-95');
-          bobaWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(217,119,6,0.55)]');
-        }
-      } else {
-        headImg.src = resolvedHeads.boba || FALLBACK_SVGS.bobaHead;
-        headImg.alt = `${item.name}頭像`;
-        badge.className = 'inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-amber-100/95 text-[#92400e] border border-amber-300 shadow-sm';
-        box.className = 'relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-[#d97706]/75 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99] speech-pointer-right animate-pop';
-
-        if (bobaWrap) {
-          bobaWrap.classList.add('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(217,119,6,0.55)]');
-          bobaWrap.classList.remove('opacity-60', 'scale-95');
-        }
-        if (yuyuWrap) {
-          yuyuWrap.classList.add('opacity-60', 'scale-95');
-          yuyuWrap.classList.remove('scale-110', 'animate-bounce-slow', 'drop-shadow-[0_0_14px_rgba(124,58,237,0.5)]');
-        }
-      }
-
-      // 流暢的打字機逐字顯示動畫
-      if (typingTimer) clearInterval(typingTimer);
-      const fullText = item.text || '';
-      let charIndex = 0;
-      textEl.textContent = '';
-      typingTimer = setInterval(() => {
-        charIndex++;
-        textEl.textContent = fullText.slice(0, charIndex);
-        if (charIndex >= fullText.length) {
-          clearInterval(typingTimer);
-          typingTimer = null;
-        }
-      }, 28);
-    }
-
-    window.addEventListener('DOMContentLoaded', initPage);
+    window.addEventListener("DOMContentLoaded", initPage);
   </script>
 </body>
 </html>
