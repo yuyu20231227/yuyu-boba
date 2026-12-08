@@ -34,14 +34,14 @@
   <style>
     /* 半透明微玻璃質感 (Glassmorphism) */
     .glass-card {
-      background: rgba(255, 255, 255, 0.66);
+      background: rgba(255, 255, 255, 0.68);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 8px 32px rgba(99, 102, 241, 0.08), 0 4px 16px rgba(180, 83, 9, 0.06);
     }
     .glass-btn {
-      background: rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.92);
@@ -84,12 +84,12 @@
     }
     /* 說話中立繪發光放大效果 */
     .sprite-active-yuyu {
-      transform: scale(1.12) translateY(-6px);
-      filter: drop-shadow(0 0 14px rgba(124, 58, 237, 0.55));
+      transform: scale(1.1) translateY(-6px);
+      filter: drop-shadow(0 0 16px rgba(124, 58, 237, 0.55));
     }
     .sprite-active-boba {
-      transform: scale(1.12) translateY(-6px);
-      filter: drop-shadow(0 0 14px rgba(217, 119, 6, 0.6));
+      transform: scale(1.1) translateY(-6px);
+      filter: drop-shadow(0 0 16px rgba(217, 119, 6, 0.6));
     }
     .sprite-inactive {
       opacity: 0.78;
@@ -106,10 +106,8 @@
     }
     .head-crop-img {
       display: block;
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
     }
   </style>
@@ -150,8 +148,7 @@
          ========================================== -->
     <section class="grid grid-cols-2 gap-3 sm:gap-4">
       <!-- 左側：幽幽 -->
-      <div onclick="triggerCharacterInteraction('yuyu')" role="button" tabindex="0"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('yuyu');}"
+      <div id="yuyu-card-btn" role="button" tabindex="0"
            class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-indigo-500/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#6366f1] to-[#7c3aed]"></div>
 
@@ -168,8 +165,7 @@
       </div>
 
       <!-- 右側：珍奶龍 -->
-      <div onclick="triggerCharacterInteraction('boba')" role="button" tabindex="0"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerCharacterInteraction('boba');}"
+      <div id="boba-card-btn" role="button" tabindex="0"
            class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center relative overflow-hidden group cursor-pointer hover:shadow-amber-700/15 transition-shadow">
         <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#d97706] to-[#b45309]"></div>
 
@@ -246,30 +242,29 @@
     </section>
 
     <!-- ==========================================
-         4. RPG 互動對話區（無頂部漸層條、無按鈕、無語音）
+         4. RPG 互動對話區（無語音、無頂部漸層條、無按鈕）
          ========================================== -->
     <section class="glass-card rounded-3xl p-4 sm:p-5 relative">
-      <!-- 左右站立角色立繪（左：幽幽 / 右：珍奶龍，紅圈放大） -->
+      <!-- 左右站立角色立繪（左：幽幽 / 右：珍奶龍） -->
       <div class="grid grid-cols-2 gap-2 px-0.5 -mb-2 relative z-10 pointer-events-none">
         <div class="flex justify-center items-end">
-          <div id="yuyu-chibi-wrap" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽"
+          <div id="yuyu-chibi-wrap" role="button" tabindex="0" title="點點幽幽"
                class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-40 h-40 sm:w-48 sm:h-48 object-contain drop-shadow-md hover:scale-105 transition-transform" />
           </div>
         </div>
         <div class="flex justify-center items-end">
-          <div id="boba-chibi-wrap" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍"
+          <div id="boba-chibi-wrap" role="button" tabindex="0" title="點點珍奶龍"
                class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-40 h-40 sm:w-48 sm:h-48 object-contain drop-shadow-md hover:scale-105 transition-transform" />
           </div>
         </div>
       </div>
 
       <!-- 下方 RPG 風格說話視窗（點擊即可切換隨機台詞） -->
-      <div id="dialogue-box" onclick="triggerRandomInteraction()" role="button" tabindex="0"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerRandomInteraction();}"
+      <div id="dialogue-box" role="button" tabindex="0"
            class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99]">
-        <!-- 左上角說話者標籤（放大圓形 Q 版頭像 + 角色名稱，藍圈置中） -->
+        <!-- 左上角說話者標籤（圓形 Q 版 head 頭像 + 角色名稱） -->
         <div class="mb-2.5">
           <div id="dialogue-badge" class="inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
             <span class="head-crop-frame w-11 h-11 ring-2 ring-white shadow-sm shrink-0">
@@ -290,37 +285,36 @@
          5. 賣貨便獨立橫向按鈕
          ========================================== -->
     <section>
-      <a id="shop-link" href="https://reurl.cc/Ga2VLA" target="_blank" rel="noopener noreferrer"
-         class="glass-btn w-full py-4 px-5 rounded-2xl flex items-center justify-center gap-3 font-extrabold text-base sm:text-lg text-slate-800 bg-gradient-to-r from-white/85 via-amber-50/85 to-indigo-50/85 border-white shadow-md group">
-        <span class="text-xl group-hover:rotate-12 transition-transform">🛒</span>
+      <a id="myship-link" href="https://myship.7-11.com.tw/" target="_blank" rel="noopener noreferrer"
+         class="glass-btn w-full py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 font-black text-base text-slate-800 border-white/90 shadow-md shadow-indigo-900/5">
+        <span class="text-xl" aria-hidden="true">🛒</span>
         <span>賣貨便</span>
-        <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
+        <span class="text-slate-400 font-bold ml-0.5">›</span>
       </a>
     </section>
 
     <!-- ==========================================
-         6. 「接下來會去哪裡」活動場次卡片
+         6. 接下來會去哪裡（Google 試算表自動同步）
          ========================================== -->
-    <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-200/70 pb-3">
+    <section class="glass-card rounded-3xl p-5">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-200/70">
         <div class="flex items-center gap-2">
-          <span class="text-xl">📍</span>
-          <h3 class="text-lg sm:text-xl font-black text-slate-800 tracking-wide">接下來會去哪裡</h3>
+          <span class="text-lg" aria-hidden="true">📍</span>
+          <h3 class="text-base sm:text-lg font-black text-slate-800 tracking-wide">接下來會去哪裡</h3>
         </div>
-        <span id="events-sync-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100/80 text-emerald-700 border border-emerald-200/80">
+        <span id="sheet-sync-badge" class="hidden items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/90 px-2.5 py-1 rounded-full border border-emerald-200/80 shrink-0">
           ● 已同步最新活動
         </span>
       </div>
 
-      <!-- 場次清單容器 -->
-      <div id="events-list" class="space-y-2.5"></div>
+      <ul id="events-list" class="space-y-2.5">
+        <!-- 動態載入活動項目 -->
+      </ul>
     </section>
 
-    <!-- 頁尾版權列 -->
-    <footer class="pt-2 text-center">
-      <p class="text-xs font-medium text-slate-500/85">
+    <!-- 頁尾 -->
+    <footer class="text-center pt-2 pb-4">
+      <p class="text-xs font-medium text-slate-500/90">
         © 2026 幽幽 &amp; 珍奶龍 All Rights Reserved.
       </p>
     </footer>
@@ -329,64 +323,64 @@
 
   <script>
     /* =========================================================================
-       【集中設定區 SITE_CONFIG】
-       所有圖片路徑、文字、社群網址、互動台詞、Google 試算表網址與預設場次都在這裡，
-       日後可直接在 GitHub 網頁版點選編輯修改！
+       ★ SITE_CONFIG：所有可編輯設定集中在此處（直接在 GitHub 編輯即可更新）
        ========================================================================= */
     const SITE_CONFIG = {
-      // 1. 最上方告示牌橫幅
+      // 1. 最上方告示牌橫幅（點擊開啟共同粉專）
       banner: {
-        img: "./banner.jpg",
+        image: "./banner.jpg",
         link: "https://www.facebook.com/profile.php?id=61591873587906"
       },
 
-      // 2. 幽幽設定（左側，紫藍色系）
-      yuyu: {
-        name: "幽幽",
-        bio: "小魚龍幽幽向你報到!!",
-        avatarImg: "./yuyu-avatar.jpg",
-        headImg: "./yuyu-head.png",
-        bodyImg: "./yuyu-body.png",
-        fb: "https://www.facebook.com/profile.php?id=61581884656069",
-        ig: "https://www.instagram.com/furryyuyu2025/",
-        x: "https://x.com/yuuuu_furry",
-        dialogues: [
-          "小魚龍幽幽向你報到!! 今天也要開開心心的喔 ✨",
-          "再讓我睡一會～不要吵我 💤",
-          "場次遇到我歡迎來拍拍打招呼喔！",
-          "魚乾在哪裡...我聞到好吃的味道了 👀",
-          "謝謝你來看我們的網站～記得追蹤社群喔！"
-        ]
+      // 2. 雙角色資料與圖片路徑
+      characters: {
+        yuyu: {
+          name: "幽幽",
+          bio: "小魚龍幽幽向你報到!!",
+          avatar: "./yuyu-avatar.jpg", // 上方圓形大頭貼
+          head: "./yuyu-head.png",     // 對話框圓形 Q 版頭像
+          body: "./yuyu-body.png",     // 互動區站立立繪
+          socials: {
+            fb: "https://www.facebook.com/profile.php?id=61581884656069",
+            ig: "https://www.instagram.com/furryyuyu2025/",
+            x: "https://x.com/yuuuu_furry"
+          },
+          dialogues: [
+            "小魚龍幽幽向你報到!! 今天也要開開心心的喔 ✨",
+            "魚乾在哪裡...我聞到好吃的味道了 👀",
+            "再讓我睡一會～不要吵我 💤",
+            "場次上遇到我的話，歡迎來找我拍拍貼貼！",
+            "偷偷告訴你，珍奶龍的珍珠好像快掉出來了..."
+          ]
+        },
+        boba: {
+          name: "珍奶龍",
+          bio: "要來一杯珍珠奶茶嗎?",
+          avatar: "./boba-avatar.jpg", // 上方圓形大頭貼
+          head: "./boba-head.png",     // 對話框圓形 Q 版頭像
+          body: "./boba-body.png",     // 互動區站立立繪
+          socials: {
+            fb: "https://www.facebook.com/hung.hsueh.lai",
+            ig: "https://www.instagram.com/fecccc9999/",
+            x: "https://x.com/dragonbubbletea"
+          },
+          dialogues: [
+            "要來一杯微糖少冰的珍珠奶茶嗎？🧋",
+            "製造小珍珠中......((用力 !!",
+            "呼嚕嚕嚕～呼嚕嚕嚕 zzz",
+            "賣貨便有可愛的小周邊，歡迎逛逛喔！",
+            "幽幽又跑去偷吃魚乾了啦！大家快幫我抓他！"
+          ]
+        }
       },
 
-      // 3. 珍奶龍設定（右側，奶茶焦糖色系）
-      boba: {
-        name: "珍奶龍",
-        bio: "要來一杯珍珠奶茶嗎?",
-        avatarImg: "./boba-avatar.jpg",
-        headImg: "./boba-head.png",
-        bodyImg: "./boba-body.png",
-        fb: "https://www.facebook.com/hung.hsueh.lai",
-        ig: "https://www.instagram.com/fecccc9999/",
-        x: "https://x.com/dragonbubbletea",
-        dialogues: [
-          "要來一杯微糖微冰的珍珠奶茶嗎？🧋",
-          "製造小珍珠中......((用力!!",
-          "呼嚕嚕嚕～呼嚕嚕嚕 zzz",
-          "今天也是元氣滿滿的一天！場次見啦 ✨",
-          "賣貨便有可愛的小周邊，歡迎逛逛喔！"
-        ]
-      },
+      // 3. 賣貨便連結
+      myshipUrl: "https://myship.7-11.com.tw/",
 
-      // 4. 賣貨便連結
-      shared: {
-        sellhit: "https://reurl.cc/Ga2VLA"
-      },
-
-      // 5. Google 試算表 CSV 網址（支援自動將 /pubhtml 轉 /pub?output=csv）
+      // 4. Google 試算表發布網址（支援 /pub?output=csv 或 /pubhtml 自動轉換）
       googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQkBHMffKXp6PezOWyGUL1o4idZ5h5KEinbqEM14ZwrFfls8Naz-GFFadjMzZEh1cfxaQYX-naX2a-A/pub?output=csv",
 
-      // 6. 預設活動清單（離線或試算表讀取失敗時顯示）
+      // 5. 離線或尚未同步時的預設活動場次
       defaultEvents: [
         { date: "2/19-2/21", title: "以茶會毛2027" },
         { date: "3/27-3/28", title: "粉絲回饋露營活動" }
@@ -394,10 +388,10 @@
     };
 
     /* =========================================================================
-       精簡 SVG 備援圖（避免圖片尚未上傳時破圖）
+       圖片備援 SVG（避免圖片尚未上傳時破圖）
        ========================================================================= */
-    function makeSvgDataUri(svgStr) {
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+    function makeSvgDataUri(svgString) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgString);
     }
 
     const FALLBACK_SVG = {
@@ -406,163 +400,224 @@
     };
 
     /* =========================================================================
-       Q 版頭像自動去白邊並置中裁切（解決原圖偏左/偏右白邊偏移問題）
+       Canvas 自動裁切透明／白色多餘邊界並置中於正方形畫布
        ========================================================================= */
-    function trimWhiteSpaceAndCenter(imgEl, fallbackUri) {
-      if (!imgEl) return;
-      const applyFallback = () => {
-        imgEl.onload = null;
-        imgEl.onerror = null;
-        imgEl.src = fallbackUri;
-      };
+    const croppedCache = {};
 
-      const processCanvas = () => {
-        try {
-          const w = imgEl.naturalWidth;
-          const h = imgEl.naturalHeight;
-          if (!w || !h) return;
+    function autoCropAndCenterImage(imgUrl, fallbackDataUri, paddingRatio = 0.06) {
+      return new Promise((resolve) => {
+        if (!imgUrl) {
+          resolve(fallbackDataUri);
+          return;
+        }
+        const cacheKey = `${imgUrl}|${paddingRatio}`;
+        if (croppedCache[cacheKey]) {
+          resolve(croppedCache[cacheKey]);
+          return;
+        }
 
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d", { willReadFrequently: true });
-          if (!ctx) return;
+        const img = new Image();
+        img.crossOrigin = "anonymous";
 
-          ctx.drawImage(imgEl, 0, 0);
-          const imageData = ctx.getImageData(0, 0, w, h);
-          const data = imageData.data;
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            if (!w || !h) {
+              resolve(imgUrl);
+              return;
+            }
 
-          let minX = w, minY = h, maxX = -1, maxY = -1;
-          // 偵測非透明且非純白（R<246 或 G<246 或 B<246）的角色像素邊界
-          for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-              const idx = (y * w + x) * 4;
-              const r = data[idx];
-              const g = data[idx + 1];
-              const b = data[idx + 2];
-              const a = data[idx + 3];
-              const isVisible = a > 20 && !(r > 246 && g > 246 && b > 246);
-              if (isVisible) {
-                if (x < minX) minX = x;
-                if (y < minY) minY = y;
-                if (x > maxX) maxX = x;
-                if (y > maxY) maxY = y;
+            const srcCanvas = document.createElement("canvas");
+            srcCanvas.width = w;
+            srcCanvas.height = h;
+            const ctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0);
+
+            const imageData = ctx.getImageData(0, 0, w, h);
+            const data = imageData.data;
+
+            let minX = w, minY = h, maxX = -1, maxY = -1;
+
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const idx = (y * w + x) * 4;
+                const r = data[idx];
+                const g = data[idx + 1];
+                const b = data[idx + 2];
+                const a = data[idx + 3];
+
+                // 排除透明像素與純白背景像素
+                const isTransparent = a < 20;
+                const isNearWhite = r > 248 && g > 248 && b > 248;
+
+                if (!isTransparent && !isNearWhite) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
               }
             }
-          }
 
-          if (maxX > minX && maxY > minY) {
-            const padX = Math.round((maxX - minX) * 0.06);
-            const padY = Math.round((maxY - minY) * 0.06);
-            const sx = Math.max(0, minX - padX);
-            const sy = Math.max(0, minY - padY);
-            const sw = Math.min(w - sx, (maxX - minX) + padX * 2);
-            const sh = Math.min(h - sy, (maxY - minY) + padY * 2);
+            // 若整張圖沒有偵測到有效內容，直接回傳原圖
+            if (maxX < minX || maxY < minY) {
+              croppedCache[cacheKey] = imgUrl;
+              resolve(imgUrl);
+              return;
+            }
 
-            const side = Math.max(sw, sh);
+            const cropW = maxX - minX + 1;
+            const cropH = maxY - minY + 1;
+            const contentMax = Math.max(cropW, cropH);
+            const pad = Math.round(contentMax * paddingRatio);
+            const squareSize = contentMax + pad * 2;
+
             const outCanvas = document.createElement("canvas");
-            outCanvas.width = side;
-            outCanvas.height = side;
+            outCanvas.width = squareSize;
+            outCanvas.height = squareSize;
             const outCtx = outCanvas.getContext("2d");
-            if (!outCtx) return;
 
-            // 將裁切後角色置中繪製於正方形畫布中心
-            const dx = Math.floor((side - sw) / 2);
-            const dy = Math.floor((side - sh) / 2);
-            outCtx.drawImage(imgEl, sx, sy, sw, sh, dx, dy, sw, sh);
+            const offsetX = Math.round((squareSize - cropW) / 2);
+            const offsetY = Math.round((squareSize - cropH) / 2);
 
-            const trimmedUrl = outCanvas.toDataURL("image/png");
-            imgEl.onload = null;
-            imgEl.src = trimmedUrl;
+            outCtx.drawImage(srcCanvas, minX, minY, cropW, cropH, offsetX, offsetY, cropW, cropH);
+            const dataUrl = outCanvas.toDataURL("image/png");
+            croppedCache[cacheKey] = dataUrl;
+            resolve(dataUrl);
+          } catch (err) {
+            // 若在本地 file:// 環境遇 CORS 限制，安全降級回原圖
+            croppedCache[cacheKey] = imgUrl;
+            resolve(imgUrl);
           }
-        } catch (err) {
-          // 若因跨來源安全限制無法讀取像素，維持原始置中顯示不中斷
-        }
-      };
+        };
 
-      imgEl.onerror = applyFallback;
-      imgEl.onload = processCanvas;
-      if (imgEl.complete && imgEl.naturalWidth > 0) {
-        processCanvas();
-      }
+        img.onerror = () => {
+          resolve(fallbackDataUri);
+        };
+
+        img.src = imgUrl;
+      });
     }
 
-    // 觸發指定角色說話（'yuyu' 或 'boba'）
-    function triggerCharacterInteraction(charKey) {
-      const charData = SITE_CONFIG[charKey];
+    /* =========================================================================
+       互動對話狀態與打字機逐字動畫
+       ========================================================================= */
+    let lastSpeaker = null;
+    const lastDialogueIndex = {
+      yuyu: -1,
+      boba: -1
+    };
+    let typewriterTimer = null;
+
+    function typeText(el, fullText) {
+      if (!el) return;
+      if (typewriterTimer) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+      const chars = Array.from(fullText || "");
+      el.textContent = "";
+      let currentIndex = 0;
+
+      typewriterTimer = setInterval(() => {
+        if (currentIndex < chars.length) {
+          el.textContent += chars[currentIndex];
+          currentIndex++;
+        } else {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+        }
+      }, 28);
+    }
+
+    async function triggerCharacterInteraction(charKey) {
+      const charData = SITE_CONFIG.characters[charKey];
       if (!charData) return;
 
       lastSpeaker = charKey;
 
-      // 隨機挑選不與上次重複的台詞
-      const list = charData.dialogues || [];
-      if (list.length === 0) return;
-      let idx = Math.floor(Math.random() * list.length);
-      if (list.length > 1 && idx === lastDialogueIndex[charKey]) {
-        idx = (idx + 1) % list.length;
+      // 挑選不與上一句重複的隨機台詞
+      const lines = charData.dialogues || [];
+      let nextIdx = 0;
+      if (lines.length > 1) {
+        do {
+          nextIdx = Math.floor(Math.random() * lines.length);
+        } while (nextIdx === lastDialogueIndex[charKey]);
       }
-      lastDialogueIndex[charKey] = idx;
+      lastDialogueIndex[charKey] = nextIdx;
+      const selectedLine = lines[nextIdx] || "...";
 
-      // 更新立繪發光放大狀態
+      // 1. 更新立繪發光放大狀態
       const yuyuWrap = document.getElementById("yuyu-chibi-wrap");
       const bobaWrap = document.getElementById("boba-chibi-wrap");
       if (yuyuWrap && bobaWrap) {
+        yuyuWrap.classList.remove("sprite-active-yuyu", "sprite-inactive");
+        bobaWrap.classList.remove("sprite-active-boba", "sprite-inactive");
         if (charKey === "yuyu") {
           yuyuWrap.classList.add("sprite-active-yuyu");
-          yuyuWrap.classList.remove("sprite-inactive");
-          bobaWrap.classList.remove("sprite-active-boba");
           bobaWrap.classList.add("sprite-inactive");
         } else {
           bobaWrap.classList.add("sprite-active-boba");
-          bobaWrap.classList.remove("sprite-inactive");
-          yuyuWrap.classList.remove("sprite-active-yuyu");
           yuyuWrap.classList.add("sprite-inactive");
         }
       }
 
-      // 更新對話框邊框與頂部尖角方向
-      const box = document.getElementById("dialogue-box");
+      // 2. 更新對話框邊框與頂部指向尖角
+      const dialogueBox = document.getElementById("dialogue-box");
+      if (dialogueBox) {
+        dialogueBox.classList.remove(
+          "speech-pointer-left", "speech-pointer-right",
+          "border-indigo-200/80", "border-violet-400/75", "border-amber-500/75"
+        );
+        if (charKey === "yuyu") {
+          dialogueBox.classList.add("speech-pointer-left", "border-violet-400/75");
+        } else {
+          dialogueBox.classList.add("speech-pointer-right", "border-amber-500/75");
+        }
+      }
+
+      // 3. 更新說話者標籤顏色與名稱
       const badge = document.getElementById("dialogue-badge");
-      const headImg = document.getElementById("dialogue-head-img");
-      const speakerName = document.getElementById("dialogue-speaker-name");
-      const textEl = document.getElementById("dialogue-text");
-
-      if (box) {
-        box.classList.remove("speech-pointer-left", "speech-pointer-right", "border-indigo-200/80", "border-violet-400/75", "border-amber-500/75");
-        if (charKey === "yuyu") {
-          box.classList.add("speech-pointer-left", "border-violet-400/75");
-        } else {
-          box.classList.add("speech-pointer-right", "border-amber-500/75");
-        }
+      const speakerNameEl = document.getElementById("dialogue-speaker-name");
+      if (speakerNameEl) {
+        speakerNameEl.textContent = charData.name;
       }
-
       if (badge) {
+        badge.classList.remove(
+          "bg-indigo-100/90", "text-indigo-800", "border-indigo-200",
+          "bg-amber-100/95", "text-[#92400e]", "border-amber-300/80"
+        );
         if (charKey === "yuyu") {
-          badge.className = "inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm";
+          badge.classList.add("bg-indigo-100/90", "text-indigo-800", "border-indigo-200");
         } else {
-          badge.className = "inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-amber-100/95 text-[#92400e] border border-amber-300/80 shadow-sm";
+          badge.classList.add("bg-amber-100/95", "text-[#92400e]", "border-amber-300/80");
         }
       }
 
+      // 4. 更新對話框內 Q 版 head 頭像（已自動去白邊置中）
+      const headImg = document.getElementById("dialogue-head-img");
       if (headImg) {
-        headImg.src = charData.headImg;
-        trimWhiteSpaceAndCenter(headImg, FALLBACK_SVG[charKey]);
+        const croppedHead = await autoCropAndCenterImage(charData.head, FALLBACK_SVG[charKey], 0.08);
+        headImg.src = croppedHead;
+        headImg.alt = `${charData.name}頭像`;
       }
 
-      if (speakerName) speakerName.textContent = charData.name;
-      typeText(textEl, list[idx]);
+      // 5. 播放打字機台詞
+      const dialogueTextEl = document.getElementById("dialogue-text");
+      typeText(dialogueTextEl, selectedLine);
     }
 
-    // 點擊對話框時隨機輪流切換角色說話
     function triggerRandomInteraction() {
-      const nextChar = lastSpeaker === "yuyu" ? "boba" : (lastSpeaker === "boba" ? "yuyu" : (Math.random() < 0.5 ? "yuyu" : "boba"));
-      triggerCharacterInteraction(nextChar);
+      // 點擊對話框本身時，輪流或隨機切換角色說話
+      const nextSpeaker = lastSpeaker === "yuyu" ? "boba" : (lastSpeaker === "boba" ? "yuyu" : (Math.random() < 0.5 ? "yuyu" : "boba"));
+      triggerCharacterInteraction(nextSpeaker);
     }
 
     /* =========================================================================
        Google 試算表 CSV 解析與活動渲染
        ========================================================================= */
-    function normalizeCsvUrl(url) {
+    function normalizeSheetCsvUrl(url) {
       if (!url) return "";
       const trimmed = url.trim();
       if (trimmed.includes("/pubhtml")) {
@@ -571,133 +626,140 @@
       return trimmed;
     }
 
-    function parseCsvLine(line) {
-      const result = [];
-      let current = "";
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
       let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            current += '"';
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const nextCh = csvText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && nextCh === '"') {
+            currentVal += '"';
             i++;
+          } else if (ch === '"') {
+            inQuotes = false;
           } else {
-            inQuotes = !inQuotes;
+            currentVal += ch;
           }
-        } else if (ch === "," && !inQuotes) {
-          result.push(current.trim());
-          current = "";
         } else {
-          current += ch;
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            currentRow.push(currentVal.trim());
+            currentVal = "";
+          } else if (ch === "\r" && nextCh === "\n") {
+            currentRow.push(currentVal.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            currentRow.push(currentVal.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = "";
+          } else {
+            currentVal += ch;
+          }
         }
       }
-      result.push(current.trim());
-      return result;
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        rows.push(currentRow);
+      }
+      return rows;
     }
 
     function renderEvents(events) {
-      const container = document.getElementById("events-list");
-      if (!container) return;
-      container.innerHTML = "";
+      const listEl = document.getElementById("events-list");
+      if (!listEl) return;
+      listEl.innerHTML = "";
 
       if (!events || events.length === 0) {
-        container.innerHTML = '<p class="text-sm text-slate-500 text-center py-2">目前暫無預定活動，敬請期待！</p>';
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "text-center text-sm text-slate-500 py-3 font-medium";
+        emptyLi.textContent = "目前暫無預定活動，敬請期待！";
+        listEl.appendChild(emptyLi);
         return;
       }
 
-      events.forEach((ev, idx) => {
-        const isEven = idx % 2 === 0;
-        const badgeStyle = isEven
-          ? "bg-indigo-100/90 text-indigo-800 border-indigo-200/80"
-          : "bg-amber-100/95 text-[#92400e] border-amber-300/70";
+      events.forEach((ev, index) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center gap-3 p-3 rounded-2xl bg-white/80 border border-white/95 shadow-sm";
 
-        const row = document.createElement("div");
-        row.className = "flex items-center gap-3 p-3 rounded-2xl bg-white/80 border border-white/90 shadow-sm";
+        const badge = document.createElement("span");
+        const isEven = index % 2 === 0;
+        badge.className = isEven
+          ? "shrink-0 text-xs font-black px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200/80"
+          : "shrink-0 text-xs font-black px-2.5 py-1 rounded-full bg-amber-100 text-[#92400e] border border-amber-300/70";
+        badge.textContent = ev.date || "近期";
 
-        const dateBadge = document.createElement("span");
-        dateBadge.className = `shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full border ${badgeStyle}`;
-        dateBadge.textContent = ev.date || "近期";
+        const title = document.createElement("span");
+        title.className = "text-sm sm:text-base font-bold text-slate-800 leading-snug";
+        title.textContent = ev.title || "";
 
-        const titleEl = document.createElement("span");
-        titleEl.className = "text-sm sm:text-base font-bold text-slate-800 leading-snug";
-        titleEl.textContent = ev.title || "";
-
-        row.appendChild(dateBadge);
-        row.appendChild(titleEl);
-        container.appendChild(row);
+        li.appendChild(badge);
+        li.appendChild(title);
+        listEl.appendChild(li);
       });
     }
 
     async function loadEventsFromSheet() {
-      // 先渲染預設活動確保畫面不空白
+      // 先渲染預設活動避免畫面空白
       renderEvents(SITE_CONFIG.defaultEvents);
 
-      const csvUrl = normalizeCsvUrl(SITE_CONFIG.googleSheetCsvUrl);
+      const csvUrl = normalizeSheetCsvUrl(SITE_CONFIG.googleSheetCsvUrl);
       if (!csvUrl) return;
 
       try {
         const response = await fetch(csvUrl, { cache: "no-store" });
         if (!response.ok) throw new Error("Network response was not ok");
         const csvText = await response.text();
-        const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        if (lines.length <= 1) return;
+        const rows = parseCsvRows(csvText);
 
-        const parsed = [];
-        for (let i = 1; i < lines.length; i++) {
-          const cols = parseCsvLine(lines[i]);
-          // 相容「日期, 活動名稱」或 Google 表單「時間戳記, 日期, 活動名稱」格式
-          let dateStr = "";
-          let titleStr = "";
-          if (cols.length >= 3 && /\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(cols[0])) {
-            dateStr = cols[1];
-            titleStr = cols[2];
-          } else if (cols.length >= 2) {
-            dateStr = cols[0];
-            titleStr = cols[1];
-          } else if (cols.length === 1 && cols[0]) {
-            dateStr = "近期";
-            titleStr = cols[0];
-          }
-          if (titleStr) {
-            parsed.push({ date: dateStr || "近期", title: titleStr });
+        if (rows.length <= 1) return;
+
+        // 判斷第一欄是否為表單時間戳記（3 欄以上時取第 2、3 欄；否則取第 1、2 欄）
+        const header = rows[0].map((h) => h.toLowerCase());
+        const hasTimestamp = header.length >= 3 && (header[0].includes("時間") || header[0].includes("timestamp"));
+        const dateCol = hasTimestamp ? 1 : 0;
+        const titleCol = hasTimestamp ? 2 : 1;
+
+        const parsedEvents = [];
+        for (let i = 1; i < rows.length; i++) {
+          const row = rows[i];
+          const dateVal = (row[dateCol] || "").trim();
+          const titleVal = (row[titleCol] || "").trim();
+          if (dateVal || titleVal) {
+            parsedEvents.push({
+              date: dateVal || "近期",
+              title: titleVal || dateVal
+            });
           }
         }
 
-        if (parsed.length > 0) {
-          renderEvents(parsed);
-          const syncBadge = document.getElementById("events-sync-badge");
-          if (syncBadge) syncBadge.classList.remove("hidden");
+        if (parsedEvents.length > 0) {
+          renderEvents(parsedEvents);
+          const syncBadge = document.getElementById("sheet-sync-badge");
+          if (syncBadge) {
+            syncBadge.classList.remove("hidden");
+            syncBadge.classList.add("inline-flex");
+          }
         }
       } catch (err) {
-        // 離線或讀取失敗時維持預設活動，不報錯干擾使用者
+        // 離線或讀取失敗時維持顯示 defaultEvents
       }
     }
 
     /* =========================================================================
-       初始化頁面元素與圖片備援
+       頁面初始化與事件綁定
        ========================================================================= */
-    function setImgWithFallback(id, src, fallbackUri) {
-      const img = document.getElementById(id);
-      if (!img) return;
-      img.onerror = function () {
-        img.onerror = null;
-        img.src = fallbackUri;
-      };
-      img.src = src;
-    }
-
-    function setHref(id, url) {
-      const el = document.getElementById(id);
-      if (el && url) el.href = url;
-    }
-
-    function setText(id, text) {
-      const el = document.getElementById(id);
-      if (el && text) el.textContent = text;
-    }
-
     function initPage() {
-      // 1. 最上方告示牌橫幅
+      // 1. 告示牌橫幅設定與載入失敗備援
       const bannerLink = document.getElementById("banner-link");
       const bannerImg = document.getElementById("banner-img");
       const bannerFallback = document.getElementById("banner-fallback");
@@ -705,54 +767,114 @@
         bannerLink.href = SITE_CONFIG.banner.link;
       }
       if (bannerImg && bannerFallback) {
-        const showFallback = () => {
+        bannerImg.onerror = () => {
           bannerImg.classList.add("hidden");
           bannerFallback.classList.remove("hidden");
         };
-        if (!SITE_CONFIG.banner.img) {
-          showFallback();
-        } else {
-          bannerImg.onerror = function () {
-            bannerImg.onerror = null;
-            showFallback();
-          };
-          bannerImg.src = SITE_CONFIG.banner.img;
-        }
+        bannerImg.src = SITE_CONFIG.banner.image;
       }
 
-      // 2. 幽幽設定
-      setText("yuyu-name", SITE_CONFIG.yuyu.name);
-      setText("yuyu-bio", SITE_CONFIG.yuyu.bio);
-      setImgWithFallback("yuyu-avatar-img", SITE_CONFIG.yuyu.avatarImg, FALLBACK_SVG.yuyu);
-      setImgWithFallback("yuyu-body-img", SITE_CONFIG.yuyu.bodyImg, FALLBACK_SVG.yuyu);
-      setHref("yuyu-fb", SITE_CONFIG.yuyu.fb);
-      setHref("yuyu-ig", SITE_CONFIG.yuyu.ig);
-      setHref("yuyu-x", SITE_CONFIG.yuyu.x);
+      // 2. 角色文字、大頭貼與社群連結設定
+      const { yuyu, boba } = SITE_CONFIG.characters;
 
-      // 3. 珍奶龍設定
-      setText("boba-name", SITE_CONFIG.boba.name);
-      setText("boba-bio", SITE_CONFIG.boba.bio);
-      setImgWithFallback("boba-avatar-img", SITE_CONFIG.boba.avatarImg, FALLBACK_SVG.boba);
-      setImgWithFallback("boba-body-img", SITE_CONFIG.boba.bodyImg, FALLBACK_SVG.boba);
-      setHref("boba-fb", SITE_CONFIG.boba.fb);
-      setHref("boba-ig", SITE_CONFIG.boba.ig);
-      setHref("boba-x", SITE_CONFIG.boba.x);
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      const setHref = (id, url) => {
+        const el = document.getElementById(id);
+        if (el && url) el.href = url;
+      };
 
-      // 4. 對話框預設頭像與置中裁切
-      const initHeadImg = document.getElementById("dialogue-head-img");
-      if (initHeadImg) {
-        initHeadImg.src = SITE_CONFIG.yuyu.headImg;
-        trimWhiteSpaceAndCenter(initHeadImg, FALLBACK_SVG.yuyu);
+      setText("yuyu-name", yuyu.name);
+      setText("yuyu-bio", yuyu.bio);
+      setText("boba-name", boba.name);
+      setText("boba-bio", boba.bio);
+
+      setHref("yuyu-fb", yuyu.socials.fb);
+      setHref("yuyu-ig", yuyu.socials.ig);
+      setHref("yuyu-x", yuyu.socials.x);
+      setHref("boba-fb", boba.socials.fb);
+      setHref("boba-ig", boba.socials.ig);
+      setHref("boba-x", boba.socials.x);
+      setHref("myship-link", SITE_CONFIG.myshipUrl);
+
+      // 3. 大頭貼載入與失敗備援（維持標準 object-cover 圓形滿版裁切）
+      const yuyuAvatarImg = document.getElementById("yuyu-avatar-img");
+      if (yuyuAvatarImg) {
+        yuyuAvatarImg.onerror = () => { yuyuAvatarImg.src = FALLBACK_SVG.yuyu; };
+        yuyuAvatarImg.src = yuyu.avatar;
+      }
+      const bobaAvatarImg = document.getElementById("boba-avatar-img");
+      if (bobaAvatarImg) {
+        bobaAvatarImg.onerror = () => { bobaAvatarImg.src = FALLBACK_SVG.boba; };
+        bobaAvatarImg.src = boba.avatar;
       }
 
-      // 5. 賣貨便連結
-      setHref("shop-link", SITE_CONFIG.shared.sellhit);
+      // 4. 立繪與預設對話框 head 頭像自動去白邊置中裁切
+      const yuyuBodyImg = document.getElementById("yuyu-body-img");
+      if (yuyuBodyImg) {
+        autoCropAndCenterImage(yuyu.body, FALLBACK_SVG.yuyu, 0.04).then((src) => {
+          yuyuBodyImg.src = src;
+        });
+      }
+      const bobaBodyImg = document.getElementById("boba-body-img");
+      if (bobaBodyImg) {
+        autoCropAndCenterImage(boba.body, FALLBACK_SVG.boba, 0.04).then((src) => {
+          bobaBodyImg.src = src;
+        });
+      }
+      const dialogueHeadImg = document.getElementById("dialogue-head-img");
+      if (dialogueHeadImg) {
+        autoCropAndCenterImage(yuyu.head, FALLBACK_SVG.yuyu, 0.08).then((src) => {
+          dialogueHeadImg.src = src;
+        });
+      }
 
-      // 6. 載入 Google 試算表活動
+      // 5. 載入 Google 試算表活動
       loadEventsFromSheet();
     }
 
-    window.addEventListener("DOMContentLoaded", initPage);
+    function bindInteractions() {
+      const bindClickAndKey = (el, handler) => {
+        if (!el) return;
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          handler();
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handler();
+          }
+        });
+      };
+
+      bindClickAndKey(document.getElementById("yuyu-card-btn"), () => triggerCharacterInteraction("yuyu"));
+      bindClickAndKey(document.getElementById("yuyu-chibi-wrap"), () => triggerCharacterInteraction("yuyu"));
+      bindClickAndKey(document.getElementById("boba-card-btn"), () => triggerCharacterInteraction("boba"));
+      bindClickAndKey(document.getElementById("boba-chibi-wrap"), () => triggerCharacterInteraction("boba"));
+      bindClickAndKey(document.getElementById("dialogue-box"), () => triggerRandomInteraction());
+    }
+
+    function startApp() {
+      try {
+        initPage();
+      } catch (err) {
+        // 確保局部錯誤不影響互動事件綁定
+      }
+      try {
+        bindInteractions();
+      } catch (err) {
+        // 忽略例外
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", startApp);
+    } else {
+      startApp();
+    }
   </script>
 </body>
 </html>
