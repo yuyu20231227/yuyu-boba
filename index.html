@@ -233,17 +233,17 @@
          ========================================== -->
     <section class="glass-card rounded-3xl p-4 sm:p-5 relative">
       <!-- 左右站立角色立繪（左：幽幽 / 右：珍奶龍） -->
-      <div class="grid grid-cols-2 gap-2 px-2 -mb-2 relative z-10 pointer-events-none">
+      <div class="grid grid-cols-2 gap-2 px-1 -mb-3 relative z-10 pointer-events-none">
         <div class="flex justify-center">
           <div id="yuyu-chibi-wrap" onclick="triggerCharacterInteraction('yuyu')" title="點點幽幽"
                class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪" class="w-32 h-32 sm:w-36 sm:h-36 object-contain drop-shadow-md hover:scale-105 transition-transform" />
           </div>
         </div>
         <div class="flex justify-center">
           <div id="boba-chibi-wrap" onclick="triggerCharacterInteraction('boba')" title="點點珍奶龍"
                class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md hover:scale-105 transition-transform" />
+            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪" class="w-32 h-32 sm:w-36 sm:h-36 object-contain drop-shadow-md hover:scale-105 transition-transform" />
           </div>
         </div>
       </div>
@@ -252,11 +252,11 @@
       <div id="dialogue-box" onclick="triggerRandomInteraction()" role="button" tabindex="0"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerRandomInteraction();}"
            class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99]">
-        <!-- 左上角說話者標籤（32px 圓形 Q 版頭像 + 角色名稱） -->
+        <!-- 左上角說話者標籤（放大圓形 Q 版頭像 + 角色名稱） -->
         <div class="mb-2.5">
-          <div id="dialogue-badge" class="inline-flex items-center gap-2 pl-1 pr-3.5 py-1 rounded-full text-xs sm:text-sm font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
-            <span class="w-8 h-8 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
-              <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-contain p-0.5" />
+          <div id="dialogue-badge" class="inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
+            <span class="w-11 h-11 rounded-full bg-white ring-2 ring-white shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+              <img id="dialogue-head-img" src="./yuyu-head.png" alt="角色頭像" class="w-full h-full object-cover scale-125" />
             </span>
             <span id="dialogue-speaker-name">幽幽 &amp; 珍奶龍</span>
           </div>
