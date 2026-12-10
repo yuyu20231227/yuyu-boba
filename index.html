@@ -55,6 +55,7 @@
     .glass-btn:active {
       transform: scale(0.97);
     }
+
     /* RPG 說話視窗頂部尖角（指向左側幽幽或右側珍奶龍） */
     .speech-pointer-left::before {
       content: '';
@@ -64,8 +65,8 @@
       width: 18px;
       height: 18px;
       background: rgba(255, 255, 255, 0.96);
-      border-top: 2px solid rgba(124, 58, 237, 0.65);
-      border-left: 2px solid rgba(124, 58, 237, 0.65);
+      border-top: 2px solid rgba(124, 58, 237, 0.7);
+      border-left: 2px solid rgba(124, 58, 237, 0.7);
       transform: rotate(45deg);
       border-top-left-radius: 4px;
     }
@@ -77,26 +78,28 @@
       width: 18px;
       height: 18px;
       background: rgba(255, 255, 255, 0.96);
-      border-top: 2px solid rgba(217, 119, 6, 0.75);
-      border-right: 2px solid rgba(217, 119, 6, 0.75);
+      border-top: 2px solid rgba(217, 119, 6, 0.78);
+      border-right: 2px solid rgba(217, 119, 6, 0.78);
       transform: rotate(-45deg);
       border-top-right-radius: 4px;
     }
-    /* 說話中立繪發光放大效果 */
+
+    /* 說話中立繪放大與微光效果 */
     .sprite-active-yuyu {
-      transform: scale(1.1) translateY(-6px);
-      filter: drop-shadow(0 0 16px rgba(124, 58, 237, 0.55));
+      transform: scale(1.05) translateY(-4px);
+      filter: drop-shadow(0 6px 14px rgba(124, 58, 237, 0.45));
       opacity: 1;
     }
     .sprite-active-boba {
-      transform: scale(1.1) translateY(-6px);
-      filter: drop-shadow(0 0 16px rgba(217, 119, 6, 0.6));
+      transform: scale(1.05) translateY(-4px);
+      filter: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.48));
       opacity: 1;
     }
     .sprite-inactive {
-      opacity: 0.75;
+      opacity: 0.85;
       transform: scale(0.95);
     }
+
     /* 對話框頭像圓框：確保內容物絕對水平與垂直雙軸置中 */
     .head-crop-frame {
       display: flex;
@@ -246,31 +249,27 @@
     </section>
 
     <!-- ==========================================
-         4. RPG 互動對話區（無頂部漸層條、無「換一句」按鈕）
+         4. RPG 互動對話區（自動去白邊放大立繪，無頂部條與換一句按鈕）
          ========================================== -->
-    <section class="glass-card rounded-3xl p-4 sm:p-5 relative">
-      <!-- 左右站立角色立繪（左：幽幽 / 右：珍奶龍） -->
-      <div class="grid grid-cols-2 gap-2 px-0.5 -mb-2 relative z-10 pointer-events-none">
-        <div class="flex justify-center items-end">
-          <div id="yuyu-chibi-wrap" role="button" tabindex="0" title="點點幽幽"
-               class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪"
-                 class="w-40 h-40 sm:w-48 sm:h-48 object-contain drop-shadow-md hover:scale-105 transition-transform" />
-          </div>
+    <section class="glass-card rounded-3xl p-3.5 sm:p-4 relative">
+      <!-- 左右站立角色立繪（大幅度填滿容器，極小左右留白） -->
+      <div class="flex items-end justify-around gap-1 px-2 pt-1 pb-2 relative z-10">
+        <div id="yuyu-chibi-wrap" role="button" tabindex="0" title="點點幽幽"
+             class="w-[46%] max-w-[200px] aspect-square flex items-end justify-center cursor-pointer transition-all duration-300 rounded-2xl">
+          <img id="yuyu-body-img" src="./yuyu-body.png" alt="幽幽立繪"
+               class="w-full h-full object-contain object-bottom drop-shadow-md hover:scale-105 transition-transform" />
         </div>
-        <div class="flex justify-center items-end">
-          <div id="boba-chibi-wrap" role="button" tabindex="0" title="點點珍奶龍"
-               class="pointer-events-auto cursor-pointer transition-all duration-300 rounded-2xl">
-            <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪"
-                 class="w-40 h-40 sm:w-48 sm:h-48 object-contain drop-shadow-md hover:scale-105 transition-transform" />
-          </div>
+        <div id="boba-chibi-wrap" role="button" tabindex="0" title="點點珍奶龍"
+             class="w-[46%] max-w-[200px] aspect-square flex items-end justify-center cursor-pointer transition-all duration-300 rounded-2xl">
+          <img id="boba-body-img" src="./boba-body.png" alt="珍奶龍立繪"
+               class="w-full h-full object-contain object-bottom drop-shadow-md hover:scale-105 transition-transform" />
         </div>
       </div>
 
       <!-- 下方 RPG 風格說話視窗（點擊即可切換隨機台詞） -->
       <div id="dialogue-box" role="button" tabindex="0"
            class="relative z-20 rounded-2xl p-4 sm:p-5 bg-white/95 border-2 border-indigo-200/80 shadow-lg transition-all duration-300 cursor-pointer hover:shadow-xl active:scale-[0.99]">
-        <!-- 左上角說話者標籤（圓形白底 Q 版 head 頭像 + 角色名稱） -->
+        <!-- 左上角說話者標籤（圓形白底自動去白邊 Q 版 head 頭像 + 角色名稱） -->
         <div class="mb-2.5">
           <div id="dialogue-badge" class="inline-flex items-center gap-2.5 pl-1 pr-4 py-1 rounded-full text-sm sm:text-base font-black bg-indigo-100/90 text-indigo-800 border border-indigo-200 shadow-sm">
             <span class="head-crop-frame w-11 h-11 ring-2 ring-white shadow-sm shrink-0">
@@ -394,7 +393,7 @@
     };
 
     /* =========================================================================
-       工具函式：SVG 備援頭像（圖片載入失敗時使用）
+       工具函式：SVG 備援插畫（本地圖片未上傳或預覽時顯示）
        ========================================================================= */
     function createFallbackSvg(label, bgHex, textHex) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
@@ -406,13 +405,24 @@
     }
 
     /* =========================================================================
-       Canvas 自動去白邊/透明邊並置中於正方形畫布（給對話框 head 頭像使用）
+       Canvas 自動去透明/純白邊界裁切（同時套用於 head 頭像與 body 立繪）
        ========================================================================= */
-    const processedHeadCache = {};
+    const trimmedImageCache = {};
 
-    function processHeadImage(src, fallbackSvg, callback) {
-      if (processedHeadCache[src]) {
-        callback(processedHeadCache[src]);
+    /**
+     * 偵測圖片非透明/非純白像素並裁切多餘留白，保持原比例並依需求置中
+     * @param {string} src - 圖片路徑
+     * @param {string} fallbackSvg - 載入失敗時的備援 SVG Data URL
+     * @param {Object} options - { square: 是否輸出正方形置中, paddingRatio: 邊距比例 }
+     * @param {Function} callback - 回傳處理後的圖片網址
+     */
+    function autoTrimImage(src, fallbackSvg, options, callback) {
+      const square = options && options.square !== undefined ? options.square : true;
+      const paddingRatio = options && options.paddingRatio !== undefined ? options.paddingRatio : 0.04;
+      const cacheKey = `${src}|sq:${square}|pad:${paddingRatio}`;
+
+      if (trimmedImageCache[cacheKey]) {
+        callback(trimmedImageCache[cacheKey]);
         return;
       }
 
@@ -439,7 +449,7 @@
 
           let minX = w, minY = h, maxX = -1, maxY = -1;
 
-          // 掃描非透明且非純白的實際內容邊界
+          // 掃描所有像素，找出實際角色輪廓的最小外接矩形
           for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
               const idx = (y * w + x) * 4;
@@ -458,33 +468,42 @@
             }
           }
 
+          // 若整張圖都是空的，直接回傳原圖
           if (maxX < minX || maxY < minY) {
-            processedHeadCache[src] = src;
+            trimmedImageCache[cacheKey] = src;
             callback(src);
             return;
           }
 
           const cropW = maxX - minX + 1;
           const cropH = maxY - minY + 1;
-          const maxDim = Math.max(cropW, cropH);
-          const padding = Math.round(maxDim * 0.08);
-          const outSize = maxDim + padding * 2;
-
           const outCanvas = document.createElement("canvas");
-          outCanvas.width = outSize;
-          outCanvas.height = outSize;
           const outCtx = outCanvas.getContext("2d");
 
-          const drawX = Math.round((outSize - cropW) / 2);
-          const drawY = Math.round((outSize - cropH) / 2);
-          outCtx.drawImage(img, minX, minY, cropW, cropH, drawX, drawY, cropW, cropH);
+          if (square) {
+            // 正方形置中輸出（適合圓形 head 頭像）
+            const maxDim = Math.max(cropW, cropH);
+            const pad = Math.round(maxDim * paddingRatio);
+            const outSize = maxDim + pad * 2;
+            outCanvas.width = outSize;
+            outCanvas.height = outSize;
+            const drawX = Math.round((outSize - cropW) / 2);
+            const drawY = Math.round((outSize - cropH) / 2);
+            outCtx.drawImage(img, minX, minY, cropW, cropH, drawX, drawY, cropW, cropH);
+          } else {
+            // 緊密貼合原比例裁切（適合全身立繪 body，最大化顯示尺寸）
+            const pad = Math.round(Math.max(cropW, cropH) * paddingRatio);
+            outCanvas.width = cropW + pad * 2;
+            outCanvas.height = cropH + pad * 2;
+            outCtx.drawImage(img, minX, minY, cropW, cropH, pad, pad, cropW, cropH);
+          }
 
           const dataUrl = outCanvas.toDataURL("image/png");
-          processedHeadCache[src] = dataUrl;
+          trimmedImageCache[cacheKey] = dataUrl;
           callback(dataUrl);
         } catch (err) {
-          // 若受限於跨網域安全性無法讀取像素，直接回傳原圖
-          processedHeadCache[src] = src;
+          // 若受跨網域限制無法讀取像素，安全退回原圖
+          trimmedImageCache[cacheKey] = src;
           callback(src);
         }
       };
@@ -503,11 +522,6 @@
     const lastDialogueIndex = { yuyu: -1, boba: -1 };
     let typingTimer = null;
 
-    /**
-     * 打字機逐字顯示文字
-     * @param {HTMLElement} element - 目標文字容器
-     * @param {string} text - 要顯示的台詞
-     */
     function typeText(element, text) {
       if (!element) return;
       if (typingTimer) {
@@ -526,10 +540,6 @@
       }, 28);
     }
 
-    /**
-     * 觸發指定角色或隨機角色說話
-     * @param {"yuyu" | "boba" | null} preferredSpeaker - 指定角色或 null 代表自動切換
-     */
     function triggerDialogue(preferredSpeaker) {
       let speaker = preferredSpeaker;
       if (!speaker) {
@@ -604,12 +614,12 @@
         dialogueSpeakerName.textContent = charData.name;
       }
 
-      // 更新對話框 Q 版頭像（經 Canvas 自動去白邊置中）
+      // 更新對話框 Q 版頭像（自動去白邊置中）
       if (dialogueHeadImg) {
         const fallbackSvg = speaker === "yuyu"
           ? createFallbackSvg("幽", "#e0e7ff", "#3730a3")
           : createFallbackSvg("珍", "#fef3c7", "#92400e");
-        processHeadImage(charData.head, fallbackSvg, function (processedSrc) {
+        autoTrimImage(charData.head, fallbackSvg, { square: true, paddingRatio: 0.08 }, function (processedSrc) {
           dialogueHeadImg.src = processedSrc;
         });
       }
@@ -630,9 +640,6 @@
       return trimmed;
     }
 
-    /**
-     * 解析 CSV 文字為二維陣列（正確處理雙引號與欄位內逗號）
-     */
     function parseCsv(csvText) {
       const rows = [];
       let currentRow = [];
@@ -712,7 +719,6 @@
         const li = document.createElement("li");
         li.className = "flex items-center gap-3 p-3 rounded-2xl bg-white/80 border border-white/95 shadow-sm";
 
-        // 交替使用幽幽紫藍與珍奶龍奶茶色日期膠囊
         const isYuyuColor = index % 2 === 0;
         const dateSpan = document.createElement("span");
         dateSpan.className = isYuyuColor
@@ -745,7 +751,6 @@
         const csvText = await response.text();
         const rows = parseCsv(csvText);
 
-        // 跳過標題列，相容「日期、活動名稱」或「時間戳記、日期、活動名稱」兩種表單格式
         const parsedEvents = [];
         for (let i = 1; i < rows.length; i++) {
           const cols = rows[i];
@@ -783,7 +788,7 @@
     }
 
     /* =========================================================================
-       初始化設定、圖片備援與事件綁定
+       初始化設定、圖片自動去白邊裁切與事件綁定
        ========================================================================= */
     function initPage() {
       // 1. 告示牌橫幅與備援
@@ -800,7 +805,7 @@
         bannerImg.src = SITE_CONFIG.bannerImage;
       }
 
-      // 2. 雙角色文字、圖片與備援
+      // 2. 雙角色文字、大頭貼與自動去透明邊立繪
       const yuyu = SITE_CONFIG.characters.yuyu;
       const boba = SITE_CONFIG.characters.boba;
 
@@ -822,6 +827,7 @@
       const yuyuSvg = createFallbackSvg("幽", "#e0e7ff", "#3730a3");
       const bobaSvg = createFallbackSvg("珍", "#fef3c7", "#92400e");
 
+      // 上方圓形大頭貼（標準 object-cover）
       if (yuyuAvatarImg) {
         yuyuAvatarImg.addEventListener("error", function () { yuyuAvatarImg.src = yuyuSvg; }, { once: true });
         yuyuAvatarImg.src = yuyu.avatar;
@@ -830,19 +836,23 @@
         bobaAvatarImg.addEventListener("error", function () { bobaAvatarImg.src = bobaSvg; }, { once: true });
         bobaAvatarImg.src = boba.avatar;
       }
+
+      // 互動區站立立繪：自動裁切掉多餘透明邊界，讓角色最大化呈現
       if (yuyuBodyImg) {
-        yuyuBodyImg.addEventListener("error", function () { yuyuBodyImg.src = yuyuSvg; }, { once: true });
-        yuyuBodyImg.src = yuyu.body;
+        autoTrimImage(yuyu.body, yuyuSvg, { square: false, paddingRatio: 0.02 }, function (processedSrc) {
+          yuyuBodyImg.src = processedSrc;
+        });
       }
       if (bobaBodyImg) {
-        bobaBodyImg.addEventListener("error", function () { bobaBodyImg.src = bobaSvg; }, { once: true });
-        bobaBodyImg.src = boba.body;
+        autoTrimImage(boba.body, bobaSvg, { square: false, paddingRatio: 0.02 }, function (processedSrc) {
+          bobaBodyImg.src = processedSrc;
+        });
       }
 
       // 初始對話框頭像先處理幽幽 head 去白邊置中
       const dialogueHeadImg = document.getElementById("dialogue-head-img");
       if (dialogueHeadImg) {
-        processHeadImage(yuyu.head, yuyuSvg, function (processedSrc) {
+        autoTrimImage(yuyu.head, yuyuSvg, { square: true, paddingRatio: 0.08 }, function (processedSrc) {
           dialogueHeadImg.src = processedSrc;
         });
       }
